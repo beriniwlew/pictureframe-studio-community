@@ -1,0 +1,30 @@
+PictureFrame Studio 0.32  •  One gallery print, one work order
+
+Use fictional prints only. Close 0.31 before starting. If you already
+used Saved Copies in 0.31, the first launch copies that history once.
+The two versions keep separate histories from then on.
+
+1. Open Saved Copies.sh. Choose 7/60 (SK-701). Confirm label, location
+   and condition, then Hold by phone. If it is already held, keep the hold.
+2. Choose Workshop, then Send copy. Type SK-701 and Confirm arrival.
+   A transfer alone leaves this a loose print. You can still send it back.
+3. Choose Start ivory or Start suede. Compare the order number, print
+   number, sample purchase cost and estimated materials. Close and reopen
+   Saved Copies.sh. The same frame order and hold should still be there.
+4. Click Ready for inspection, then Needs rework. Try sending it back.
+   It must stay in the workshop. Click Ready for inspection again and
+   Pass inspection. If the hold was canceled, the order still needs a pass.
+5. Send the print to Gallery. Confirm arrival using SK-701. Confirm label,
+   location and condition again. Review sale, enter costs and
+   a pretax price, confirm the practice sale and try a full return.
+   The order stays on the same copy. The return needs a fresh check.
+
+Compare 8/60 (SK-802) or AP 7/10 (SK-703). Each has its own history.
+This trial permits one frame order per print. Use another copy to repeat.
+Refresh reads other windows on this computer. No live stock or payment.
+
+The sample has a 16 × 12 inch opening and 3 inch border. Costs use 10%
+moulding waste and proportional sheet area from the local practice catalog.
+Your estimates depend on your practice costs.
+The order keeps the estimate it started with. It excludes labor, tax,
+rework and freight. It is neither a customer quote nor a cutting plan.

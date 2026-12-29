@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.OrderWindow" Title="PictureFrame Studio · Work order check"
+        Width="1120" Height="880" MinWidth="990" MinHeight="640" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#18343C" Background="#F6F6F1">
+  <Window.Styles>
+    <Style Selector="TextBlock.head"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.note"><Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#436264"/></Style>
+    <Style Selector="Border.card"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="18"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="24,16">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <StackPanel>
+          <TextBlock FontSize="21" FontWeight="SemiBold" Foreground="White" Text="Framing work order check"/>
+          <TextBlock Foreground="#F4D49F" Text="Private session  /  Changes stay in memory  /  No customer quotes"/>
+        </StackPanel>
+        <Button Grid.Column="1" Name="Example" Background="#E4F0EB" Foreground="#14353C" Content="Load fictional example" VerticalAlignment="Center"/>
+        <Button Grid.Column="2" Name="Clear" Background="#E4F0EB" Foreground="#14353C" Content="Clear" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="20,16" Spacing="12">
+        <Expander Name="ImportPanel" Header="Paste an anonymized case" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="note" Text="Use decimal inches. Line 1 — art width and height, three cumulative borders (0 for unused trailing layers), glazing width and height, outside width and height, recorded feet. Line 2 — eleven charges in screen order, subtotal, tax and total. Optional line 3 — product codes and glazing. No customer or order identifiers."/>
+            <TextBox Name="Paste" AcceptsReturn="True" Height="86" TextWrapping="Wrap" AutomationProperties.Name="Anonymous case"/>
+            <Button Name="Import" Content="Replace inputs and clear trial rates"/>
+            <TextBlock Name="ImportError" TextWrapping="Wrap" Foreground="#903D29"/>
+          </StackPanel>
+        </Expander>
+        <Grid ColumnDefinitions="365,*" ColumnSpacing="14">
+          <StackPanel Spacing="12">
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="head" Text="Recorded measurements"/>
+                <TextBlock Classes="note" Text="Width × height in decimal inches. Use equal borders on all sides, measured from the art."/>
+                <StackPanel Name="Dimensions" Spacing="5"/>
+                <TextBox Name="Products" Watermark="Moulding, mat codes and glazing" TextWrapping="Wrap" AutomationProperties.Name="Product notes"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Background="#DBECE5">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="head" Text="Geometry check"/>
+                <TextBlock Name="Geometry" TextWrapping="Wrap" LineHeight="21"/>
+                <StackPanel Name="Trial" Margin="0,4,0,0" Spacing="4"/>
+                <TextBlock Classes="note" Text="A length difference alone cannot establish waste. No cutting or fitting allowance assumed."/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <Border Grid.Column="1" Classes="card" VerticalAlignment="Top">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="head" Text="Historical retail vs. trial pricing  ·  USD"/>
+              <TextBlock Classes="note" Text="Difference = trial minus recorded. Positive means the trial costs more. Blank means unknown. Enter 0 for no charge."/>
+              <StackPanel Name="Lines" Spacing="4"/>
+              <Border Background="#E9EEE9" CornerRadius="5" Padding="10">
+                <StackPanel Spacing="4">
+                  <TextBlock Name="Reconcile" TextWrapping="Wrap" LineHeight="21"/>
+                  <TextBlock Name="Review" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Classes="note" Text="Trial quantities use the outside perimeter plus trial waste, one unit per mat and adjustable labor hours. Other rates are per job. Tax is recorded only."/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="#14353C" Padding="22,14">
+      <TextBlock Name="Result" Foreground="White" FontSize="16" TextWrapping="Wrap"/>
+    </Border>
+  </Grid>
+</Window>

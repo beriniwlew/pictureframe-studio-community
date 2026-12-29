@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.PricingWindow" Title="PictureFrame Studio · Pricing rules"
+        Width="1080" Height="870" MinWidth="920" MinHeight="640" WindowStartupLocation="CenterScreen"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" FontSize="14"
+        Foreground="#16383B" Background="#F4F4EF">
+  <Window.Styles>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#196E62"/><Setter Property="Margin" Value="0,6,0,2"/>
+    </Style>
+    <Style Selector="TextBlock.note">
+      <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#426165"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="20,12,20,20"/>
+      <Setter Property="Background" Value="White"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="64,*,Auto">
+    <Border Background="#14353C" Padding="24,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="PictureFrame Studio   /   Pricing rules" Foreground="White" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Text="LOCAL PRACTICE   /   USD" Foreground="#F4D49F" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="18" Margin="20,16">
+      <Border Classes="card">
+        <ScrollViewer>
+          <StackPanel Spacing="2" Margin="0,0,12,0">
+            <TextBlock Classes="heading" Text="Frame and mats"/>
+            <TextBlock Classes="note" Text="Markup is added to purchase cost. At 150%, a $10 item sells for $25." Margin="0,0,0,5"/>
+            <StackPanel Name="MarkupFields" Spacing="2"/>
+            <TextBlock Classes="heading" Text="Glazing per square foot"/>
+            <StackPanel Name="GlassFields" Spacing="2"/>
+            <TextBlock Classes="heading" Text="Labor"/>
+            <StackPanel Name="LaborFields" Spacing="2"/>
+            <TextBlock Classes="heading" Text="Hardware and cuts"/>
+            <StackPanel Name="ExtraFields" Spacing="2"/>
+            <TextBlock Classes="heading" Text="Mounting"/>
+            <StackPanel Name="MountFields" Spacing="2"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <ScrollViewer Grid.Column="1">
+        <StackPanel Spacing="12">
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="heading" Text="Preview a new estimate"/>
+              <ComboBox Name="Example" HorizontalAlignment="Stretch" AutomationProperties.Name="Practice design"/>
+              <TextBlock Name="Description" Classes="note"/>
+              <StackPanel Name="Table" Spacing="13" Margin="0,10,0,7"/>
+              <Border Height="1" Background="#CCDAD5"/>
+              <StackPanel Name="Summary"/>
+              <TextBlock Name="Difference" FontWeight="SemiBold" Foreground="#196E62" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <Button Name="Previous" Content="Preview previous rules" IsVisible="False"/>
+              <TextBlock Name="VersionLabel" FontWeight="SemiBold" Margin="0,5,0,0"/>
+              <TextBlock Classes="note" Text="New and reopened designs use saved rules. An open design keeps its prices. Saved designs keep their original labor hours and price history."/>
+              <TextBlock Classes="note" Text="Change purchase costs and waste in Compare frames → Material costs. Use fictional figures only."/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <Border Grid.Row="2" Background="White" Padding="22,14">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+        <TextBlock Name="Status" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        <Button Name="Defaults" Grid.Column="1" Content="Try sample rates"/>
+        <Button Name="Revert" Grid.Column="2" Content="Undo edits"/>
+        <Button Name="Save" Grid.Column="3" Content="Save rules" Background="#196E62" Foreground="White"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

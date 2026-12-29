@@ -1,0 +1,106 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="PictureFrame.WorkshopWindow" Title="PictureFrame Studio · Workshop queue"
+ Width="1080" Height="800" MinWidth="900" MinHeight="600" WindowStartupLocation="CenterScreen"
+ FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F3F4EF" Foreground="#14353C">
+ <Window.Styles>
+  <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontSize" Value="21"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.label"><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="LetterSpacing" Value="1.1"/><Setter Property="Foreground" Value="#196E62"/></Style>
+  <Style Selector="Border.card"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="18,15"/></Style>
+  <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+ </Window.Styles>
+ <Grid RowDefinitions="64,*,Auto">
+  <Border Background="#14353C" Padding="24,0">
+   <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+    <TextBlock Classes="title" Text="Workshop queue" Foreground="White"/>
+    <TextBlock Grid.Column="1" Text="PRACTICE   /   WORKSHOP" Foreground="#F4D49F" VerticalAlignment="Center" LetterSpacing="1.3"/>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="1" Margin="20" ColumnDefinitions="306,*" ColumnSpacing="16">
+   <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+     <ComboBox Name="Filter" AutomationProperties.Name="Filter workshop queue"/>
+     <Button Grid.Column="1" Name="Refresh" Content="Refresh"/>
+    </Grid>
+    <TextBlock Grid.Row="1" Name="Counts" Classes="label"/>
+    <ListBox Grid.Row="2" Name="Tickets" AutomationProperties.Name="Tickets by promised date"/>
+    <TextBlock Grid.Row="3" Name="Warning" Foreground="#973A27"/>
+   </Grid>
+   <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" Name="Scroll">
+    <StackPanel Name="Detail" Spacing="12" IsVisible="False">
+     <Border Classes="card">
+      <StackPanel Spacing="6">
+       <TextBlock Name="Ticket" Classes="label"/>
+       <TextBlock Name="Piece" Classes="title"/>
+       <TextBlock Name="State" FontWeight="SemiBold" FontSize="16"/>
+       <TextBlock Name="Next"/>
+      </StackPanel>
+     </Border>
+     <Border Classes="card">
+      <StackPanel Spacing="8">
+       <TextBlock Classes="label" Text="ACCEPTED DESIGN   /   REVISION 1"/>
+       <TextBlock Name="Design" LineHeight="21"/>
+      </StackPanel>
+     </Border>
+     <Border Classes="card" Name="WorkPanel">
+      <StackPanel Spacing="10">
+       <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="label" Text="WORKSHOP STEP" VerticalAlignment="Center"/>
+        <Button Grid.Column="1" Name="CheckAgain" Content="Report a hold or recheck"/>
+       </Grid>
+       <ComboBox Name="Step" PlaceholderText="Choose a workshop step" AutomationProperties.Name="Workshop step"/>
+       <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <TextBox Name="WorkTag" Watermark="Tag on the artwork" MaxLength="32" AutomationProperties.Name="Artwork tag for production"/>
+        <TextBox Grid.Column="1" Name="Worker" Watermark="Practice staff alias" MaxLength="32" AutomationProperties.Name="Staff recording step"/>
+       </Grid>
+       <TextBox Name="WorkNote" Watermark="Work performed, inspection findings or reason" MaxLength="180" TextWrapping="Wrap" AutomationProperties.Name="Work note"/>
+       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <TextBlock Name="Hint" Foreground="#486166" VerticalAlignment="Center"/>
+        <Button Grid.Column="1" Name="Record" Content="Record step" Background="#196E62" Foreground="White" Padding="16,9"/>
+       </Grid>
+      </StackPanel>
+     </Border>
+     <Border Classes="card" Name="Form">
+      <StackPanel Spacing="10">
+       <TextBlock Classes="label" Text="RECORD A FRESH CHECK"/>
+       <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <StackPanel Spacing="5">
+         <TextBlock Text="Design and measurements"/>
+         <ComboBox Name="Match" PlaceholderText="Check the design" AutomationProperties.Name="Design check"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="5">
+         <TextBlock Text="Materials for this ticket"/>
+         <ComboBox Name="Stock" PlaceholderText="Check the materials" AutomationProperties.Name="Materials check"/>
+        </StackPanel>
+       </Grid>
+       <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <TextBox Name="TagEntry" Watermark="Tag on the artwork" MaxLength="32" AutomationProperties.Name="Artwork tag"/>
+        <TextBox Grid.Column="1" Name="Staff" Watermark="Practice staff alias" MaxLength="32" AutomationProperties.Name="Staff alias"/>
+       </Grid>
+       <TextBox Name="Note" Watermark="Explain any hold or how it was resolved" MaxLength="180" TextWrapping="Wrap" AutomationProperties.Name="Hold or resolution"/>
+       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Text="Set materials aside physically. Studio does not reserve inventory." Foreground="#486166" VerticalAlignment="Center"/>
+        <Button Grid.Column="1" Name="Save" Content="Save checks" Foreground="White" Background="#196E62" Padding="18,9"/>
+       </Grid>
+      </StackPanel>
+     </Border>
+     <Border Name="WorkCard" Classes="card">
+      <StackPanel Spacing="9">
+       <TextBlock Classes="label" Text="WORK HISTORY   /   NEWEST FIRST"/>
+       <StackPanel Name="WorkLog" Spacing="8"/>
+      </StackPanel>
+     </Border>
+     <Border Name="HistoryCard" Classes="card">
+      <StackPanel Spacing="9">
+       <TextBlock Classes="label" Text="PREPARATION HISTORY   /   NEWEST FIRST"/>
+       <StackPanel Name="History" Spacing="9"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+  <Border Grid.Row="2" Padding="22,12" Background="#E0EBE6">
+   <TextBlock Name="Message" FontWeight="SemiBold"/>
+  </Border>
+ </Grid>
+</Window>

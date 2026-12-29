@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.PickupWindow" Title="PictureFrame Studio · Customer pickup"
+        Width="600" Height="700" MinWidth="500" MinHeight="540" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F3F4EF" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="1.1"/><Setter Property="Foreground" Value="#196E62"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="24,18">
+      <StackPanel Spacing="7">
+        <TextBlock Text="Customer pickup" Foreground="White" FontSize="23" FontWeight="SemiBold"/>
+        <TextBlock Name="Subject" Foreground="#F4D49F"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="20,16" Spacing="14">
+        <Border Background="White" Padding="20,16" CornerRadius="10">
+          <StackPanel Spacing="8">
+            <TextBlock Text="PRACTICE ONLY   /   USD BEFORE TAX" Classes="label"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Agreed price"/><TextBlock Grid.Column="1" Name="Price"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Deposit"/><TextBlock Grid.Column="1" Name="Deposit"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Final payment"/><TextBlock Grid.Column="1" Name="Final"/>
+            </Grid>
+            <Separator/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Balance due" FontSize="21" FontWeight="SemiBold"/>
+              <TextBlock Grid.Column="1" Name="Balance" FontSize="21" FontWeight="SemiBold" Foreground="#196E62"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <Border Background="White" CornerRadius="10" Padding="20,16">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="label" Name="Phase"/>
+            <TextBlock Name="Directions"/>
+            <StackPanel Name="Fields" Spacing="10">
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="Claim reference"/>
+                  <TextBox Name="Claim" MaxLength="24" AutomationProperties.Name="Claim reference"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Text="Tag on artwork"/>
+                  <TextBox Name="TagEntry" MaxLength="32" AutomationProperties.Name="Artwork tag"/>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="Practice staff alias"/>
+                  <TextBox Name="Staff" MaxLength="32" AutomationProperties.Name="Staff alias"/>
+                </StackPanel>
+                <StackPanel Name="AmountPanel" Grid.Column="1" Spacing="5">
+                  <TextBlock Text="Simulated amount"/>
+                  <TextBox Name="Amount" MaxLength="12" Watermark="0.00" AutomationProperties.Name="Simulated amount"/>
+                </StackPanel>
+              </Grid>
+              <CheckBox Name="Handoff"><TextBlock Text="I matched the claim and tag and handed the piece to the claimant in this exercise."/></CheckBox>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="20,14">
+      <StackPanel Spacing="10">
+        <TextBlock Name="Message" FontWeight="SemiBold" Foreground="#81411C"/>
+        <Grid ColumnDefinitions="*,Auto">
+          <Button Name="CloseForm" Content="Back to Jobs"/>
+          <Button Grid.Column="1" Name="Submit" Background="#196E62" Foreground="White" Padding="16,10"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

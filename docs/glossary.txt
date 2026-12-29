@@ -1,0 +1,142 @@
+PICTUREFRAME STUDIO  /  GLOSSARY
+These definitions describe the fictional practice workflows. A button records only the step it names.
+
+# Workspace and records
+Workspace — The starting window for finding records and opening editors. Today shows work across the gallery and workshop.
+Sales counter — The part of Studio where staff prepare estimates, accept jobs, receive artwork and handle pickup.
+Work queue — A list of records needing attention. A row opens the relevant record. Its position does not authorize work.
+Snapshot — What the records showed at the last refresh. Refresh reads saved changes from this computer. It cannot recover unsaved edits.
+Local practice — Fictional records saved under this computer account. No real payment, store update or message is sent.
+Guided walkthrough — A separate practice exercise. Its jobs stay separate from the workspace queue.
+Sample catalog / Inventory Explorer — An illustrative collection used to explore artwork. Its practice holds disappear on close. Use Artwork & inventory for saved copies.
+History / journal — The sequence of saved actions for a copy or job. A revision adds a new version while preserving earlier records.
+Offline / stale — The screen may show older information. Refresh and verify the current record before acting.
+Unavailable / unreadable — Studio could not check a source or record. A dash means a figure is unknown or inapplicable. Zero is a known quantity.
+Alias — A fictional name used in place of a collector, customer or staff member’s real identity.
+
+# Artwork, editions and inventory
+Artwork / work — The creative work identified by artist and title. Several editions or physical objects can represent one work.
+Original — The source artwork. A print reproducing it has its own physical identity and measurements.
+Artist profile — Information about the artist. A confirmed artist statement describes the work and does not grant rights to reproduce or sell it.
+Medium / process — Medium describes the materials used to make the work. Process describes how it was made or reproduced.
+Image — The pictured area. It can be smaller than the paper and omit printed titles, signatures or insignia.
+Sheet — The complete physical paper, including image, borders, title and other markings. Check the sheet before sizing an opening.
+Edition / run — A group of prints issued together. Studio tracks the numbered run and the artist’s proof run separately.
+Numbered print / fraction — A marking such as 7/60 means number 7 in a run of 60. The 60 is the run size, regardless of stock on hand.
+AP / artist’s proof — A proof from a separate run. AP 7/10 is proof 7 of 10. It has its own history even when numbered print 7/60 exists.
+Copy / impression — One physical print. Two copies of the same image can have different locations, costs, reservations and sale histories.
+Marking / mark — The full number on the print, including any AP prefix. Match the artwork, run and marking before choosing a copy.
+Label / SK — The gallery’s internal identifier for a physical copy, such as SK-701. A marking alone can occur on different works.
+Gallery stock / saved prints — Gallery-owned print records, including sold history. The available count includes only copies ready to offer.
+Location — Where the copy was last recorded, such as Gallery, a cabinet, Workshop, a traveling show or With buyer.
+On site — In the gallery or one of its cabinets and outside a transfer. Workshop and show locations have separate steps.
+Needs confirmation — Verify the physical label, location and condition before offering this copy.
+Available — Checked, on site and free of a hold or sale. Verify again if something has changed.
+Blocked — Missing, damaged or incorrectly labeled. Resolve the problem and perform the requested recheck.
+Recheck needed — A fresh inspection is required after a change such as a return or a resolved problem.
+In transit / dispatch — Sent to a destination. Confirm arrival using the matching label before treating it as received.
+At show — Away at a traveling exhibition. Return the print to the gallery and check it before offering it there.
+Sold / with buyer — A sale is recorded against this specific copy. A returned print needs a new check before another sale.
+
+# Customers and profiles
+Customer directory / profile — The list of fictional customers and an individual view of their linked jobs and collector activity.
+Directory reference / D — A stable identifier for one customer in this practice gallery. D01 and D04 both use Aspen. Check the reference to distinguish them.
+Collector reference / C — Identifies the gallery record for interests, requests and print activity. A profile can have both a directory reference and a collector reference.
+Framing only — A profile that can have customer framing tickets but has no linked collector record.
+Alias-only job — A ticket accepted without choosing a directory profile. Matching names never link records automatically.
+Claimant — The person presenting a claim at pickup. Verify the claim and the artwork tag separately from any customer profile.
+Current copy — Opens the print’s present inventory record. An earlier sale or return stays in the original collector’s history if the print changes hands.
+
+# Collectors and purchasing
+Collector — A person whose interests, requests and print activity are tracked under an alias. A customer framing job has a separate ticket.
+Interest — A collector follows an artist or wants a particular marking. It does not promise a sale or trigger contact.
+Request / waiting — A collector asks for a particular mark. Several people can request the same print. A request leaves the copy free.
+Hold / reserved — A specific copy is set aside by phone or at the counter. A named hold links it to a collector. Only one hold can be active per copy.
+Commitment — Whether a print is free, held by phone, held at the counter or sold. Check its condition and location separately.
+Not on file — No saved copy or open purchase order matches this mark in the exercise.
+Supplier / vendor — A source for prints or framing materials. Product codes and prices belong to the supplier’s catalog.
+Purchase order / PO — A request to acquire a particular print from a supplier. PO-001 identifies an order, distinct from a customer job.
+On order / open order — Ordered and awaiting receipt. The expected print cannot be held or sold yet.
+Expected cost — The amount anticipated when the gallery places the order.
+Invoice cost / actual cost — The supplier amount recorded at receipt. The difference from expected cost is the variance.
+Receive copy — Match the print to the purchase order and record its invoice cost. This creates a labeled copy awaiting confirmation.
+Canceled order — A closed purchase order that did not add a copy to inventory. Canceling a print hold is a separate action.
+Trial target — The desired count for the selected run in this purchasing window. It is a planning exercise.
+Gap — How many more prints are needed to meet the target after counting available copies, pending on-site checks and open orders. Proofs count separately.
+
+# Framing and materials
+Opening / sight size — Width and height visible through the mat. Enter width first, then height, in inches. Check which part of the sheet must show.
+Frame opening — Interior space for the framing package. Distinguish this from the visible artwork opening and outside frame size.
+Outside dimensions — Overall width and height across the outer edges of the finished frame.
+Moulding / molding — The stock cut to make the frame. A profile describes the rail’s shape and face width.
+Rail — One side of a frame. Four rails surround a rectangular opening. Face width is measured across the visible rail.
+Linear foot / ft — Twelve inches of length. Frame stock is often priced by length. Sheet materials use area or whole sheets.
+Mat / matboard — Board cut around the image. A single, double or triple mat uses one, two or three layers.
+Top mat / reveal — The top mat faces the viewer. The reveal is the narrow visible band of a lower layer at the opening.
+Border / margin — Distance from an opening edge to the outside edge of the mat on that side. Equal borders add twice their width to each opening dimension.
+Blank — The outside rectangle of material before cutting the window. Check that the blank fits a stock sheet.
+Suede — A textured mat surface. Use its own product code and cost even when the color resembles a standard board.
+V-groove — A shallow decorative line cut into a mat. Specify its offset and which opening edge it is measured from.
+Title drop — A shaped extension of the opening that reveals a title or other text below the image. A workshop drawing must confirm the cut.
+Extra opening / cut — An additional window or cutting operation beyond the basic design. Verify the actual design before pricing it.
+Glazing — Transparent protection in front of the work. Regular glass, UV glass and museum-grade acrylic are separate practice price options.
+UV — Ultraviolet light. Confirm the actual filtering performance from the product specifications.
+Acrylic / Plexiglas — A plastic glazing material. Plexiglas is a brand name. Check the specified grade and thickness.
+Backing / foamcore — Support board behind the work. Confirm the composition and suitability of the specific board.
+Mounting — How the art is supported or attached. Standard and museum mounting are pricing choices here. The workshop must confirm the method.
+Object mount — Support for a three-dimensional item such as a coin. Count objects separately from openings.
+Fitting — Assembling the art, mats, glazing and backing in the frame and securing the package.
+Hardware / brass corners — Hardware includes hanging or assembly fittings. Brass corner pieces are a separately priced option.
+Preservation — Protecting the work over time. A visual preview or price cannot certify conservation quality.
+Waste allowance — Extra material included for cuts and offcuts. A 10% allowance adds one tenth to the calculated length.
+Area allocation / full sheet — Area allocation charges a share of the sheet cost based on the blank area. Full sheet charges the entire sheet for that layer.
+Yield / grain — Yield is the number of usable pieces from stock. Grain is its direction. A fit estimate alone cannot confirm either.
+Product code / SKU — A supplier or shop identifier for a material and size. SKU means stock keeping unit. Match supplier, code, finish, size and unit.
+Effective date — The first date a cost applies. View costs on selects the date used for comparison. A saved comparison retains the earlier amounts.
+Discontinued — The supplier item is marked inactive. Historical prices may still be visible.
+CSV — A comma-separated values file containing rows of data. Review supplier codes, amounts and units before accepting changes.
+
+# Customer jobs and production
+Estimate / quote — Proposed customer charges for a specified design. An estimate can change. Confirm scope and approval before promising a price.
+Design / draft — A set of dimensions and material choices. Save design keeps a copy. Review for job starts a separate acceptance step.
+Job / ticket / J — A customer framing request accepted under a ticket such as J-00001. Acceptance does not prove the artwork arrived.
+Gallery frame order / GF — Framing work linked to one gallery print, such as GF-01. The print retains the order through a sale and return.
+Work order — Instructions and charge groups for the work. Check dimensions and materials before production. A customer estimate is a separate view.
+ART tag — Identifier attached to customer artwork. Match it against the job at intake, movement and handoff.
+Claim reference — A separate pickup check supplied at acceptance. Keep it apart from the artwork tag. The workspace search excludes it.
+Promised date / due — Date staff expect to have the job ready. Overdue means an open job is past that date.
+Intake / receipt — Recording the physical arrival, location and condition of customer artwork. A payment receipt instead records money.
+Condition hold — A concern was recorded on intake or review. Resolve it before continuing work.
+Prepared / checks met — Intake checks require the piece in the workshop with clear condition. Preparation also confirms design match and materials set aside.
+Shortage / design hold — Required materials are missing or the design needs review. Resolve the cause and repeat the checks.
+In progress / start — Production has begun. A progress entry records an update while work continues.
+Resume required — A paused job needs a deliberate restart after checks are restored.
+Awaiting inspection / finish — Work is ready for review. Finishing the work does not record an inspection pass.
+Rework / fail — Inspection found something to correct. Finish the correction and inspect again.
+Pass / awaiting counter transfer — Inspection succeeded. For a customer job, record the physical move to the counter in Jobs.
+Ready for pickup — At the counter following inspection. Check the claim, tag and remaining balance before handoff.
+Deposit / balance — A deposit is the initial amount recorded. Balance is the amount still owed after recorded payments.
+Settle / paid, awaiting release — The remaining balance is zero. The piece stays in the queue until staff confirm handoff.
+Release / picked up — Staff record that the verified claimant took the artwork. This completes the practice job.
+
+# Costs, prices and performance
+Acquisition cost — What the gallery paid for the individual print. The acquisition date starts the time held.
+Materials — Costs of frame stock, mats, glazing, backing and hardware used. Replace estimates with confirmed usage when recording actual costs.
+Labor cost / hourly charge — Labor cost is hours times the shop’s cost per hour. The hourly charge is what the customer pays per hour.
+Direct cost — Acquisition plus materials, labor and other costs attributable to that copy. Enter cumulative amounts across the copy’s history.
+Other direct costs — Expenses specific to the copy that are not already included elsewhere. Count each expense once.
+Overhead — Shared business expenses such as rent. Studio’s direct profit leaves these out.
+Retail price / selling price — Retail is the proposed customer price. Selling price is the actual amount recorded for a sale before sales tax.
+Markup — Amount added to cost, expressed as a percentage of cost. A $100 cost with 50% markup gives a $150 price.
+Direct profit / loss — Selling price minus direct cost. A $150 sale with $100 direct cost leaves $50 direct profit. A negative result is a loss.
+Margin — Direct profit divided by selling price. A $50 profit on $150 is 33.3%. A zero sale price has no defined margin.
+Revenue — Sum of recorded pretax sale amounts included in the report. A missing sale price remains unknown.
+Costed / priced — Costed stock has usable recorded costs. Priced sales have usable sale and cost figures. Check coverage before comparing totals.
+Unsold stock cost — Recorded direct costs tied up in unsold prints. These are separate from costs of sold prints.
+Review frame costs — The frame changed. Confirm cumulative materials and labor before relying on the financial totals.
+Revision — A new saved set of totals replacing earlier figures in the current report. History preserves the prior figures.
+Return / reversal — The practice sale is reversed in full. The copy keeps its costs and history. A resale requires a fresh check and hold.
+Days held / average days — Time from acquisition to sale or to today for unsold stock. Average days to sale includes only sales with usable dates.
+Presentation / sold as — Whether the print sold framed, unframed or in an unknown format. A framed sale includes the print and frame together.
+Campaign / tracked link — A sample promotion and a tagged address used to group visits. Anyone can share a link, so a tag cannot identify a person.
+Session / order rate — A session is a visit that can include several page views. Order rate divides paid orders by sessions. Repeat visits can count.

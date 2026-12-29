@@ -1,0 +1,32 @@
+PictureFrame Studio 0.34  •  Gallery profitability
+Fictional data only. This report shows the current position in US dollars.
+
+Start with the example (no entries required)
+1. Close earlier versions. Open Saved Copies.sh and choose Gallery profitability.
+2. Choose Explore 3 artists. This is a separate example with nine prints.
+   Five sold for $1,510 before tax. Direct costs on those five total $950.
+   That leaves $560 direct profit and a 37.1% margin. Four unsold copies
+   carry $805 in recorded costs. Those costs stay out of sold copy costs.
+3. By artist shows Eden Lake leading on direct profit at $325. Choose
+   By edition to see West Pier selling fastest at 12 days over two sales.
+   EX-08 is the oldest unsold print at 217 days since acquisition.
+4. By framing compares the entire finished sale with unframed prints.
+   The framed average is $118.33 profit per sale and unframed is $102.50.
+   Different works sold in each group. This cannot isolate framing profit.
+5. Choose Back to saved copies. The example never changes your records.
+
+Try your own practice records
+Select the print number in the saved dashboard to open Financial history.
+Enter cumulative costs, plus the original acquisition date if known in
+YYYY-MM-DD format. Save, then reopen Gallery profitability for a new snapshot.
+To try a sale, follow Financial History.txt. Set Sold as if no gallery order
+is attached. Leave Unknown when the format is uncertain.
+
+Current sales exclude full returns. Cost revisions replace earlier totals.
+Missing or unreviewed figures stay out of dollar totals. Check the counts.
+Days start at acquisition and include time away, including before a return.
+Undated copies are excluded from average days. Profit excludes overhead.
+The report does not connect to Shopify, customer jobs or payment systems.
+
+On first use, v0.34 copies the latest available version of the local journal
+in order of preference 0.33, 0.32, 0.31. Later changes are independent.

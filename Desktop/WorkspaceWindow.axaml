@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.WorkspaceWindow" Title="PictureFrame Studio  ·  Practice workspace"
+        Width="1190" Height="790" MinWidth="990" MinHeight="630" WindowStartupLocation="CenterScreen"
+        Background="#F4F5F1" Foreground="#14373C" FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter">
+  <Window.Styles>
+    <Style Selector="Button"><Setter Property="CornerRadius" Value="7"/><Setter Property="Cursor" Value="Hand"/></Style>
+    <Style Selector="Button.rail:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#305960"/></Style>
+    <Style Selector="Button.rail:pressed /template/ ContentPresenter"><Setter Property="Background" Value="#437078"/></Style>
+    <Style Selector="Button.tile:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#E4F1EB"/></Style>
+  </Window.Styles>
+  <Grid ColumnDefinitions="224,*">
+    <Border Background="#12353D" Padding="13,26,13,16">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="10,0,0,34">
+          <Border BorderBrush="#EEC68D" BorderThickness="3" Padding="4" Width="37" Height="42">
+            <Border BorderBrush="#EEC68D" BorderThickness="1"/>
+          </Border>
+          <StackPanel>
+            <TextBlock Foreground="White" FontSize="19" FontWeight="SemiBold" Text="PictureFrame"/>
+            <TextBlock Foreground="#EEC68D" FontSize="11" LetterSpacing="4" Text="STUDIO" Margin="0,3,0,0"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Spacing="5" x:Name="Nav"/>
+        <StackPanel Grid.Row="2" Spacing="14">
+          <Button Classes="rail" x:Name="Glossary" Content="Glossary     F1" HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center" Foreground="#EEC68D" Background="Transparent" Padding="10,6"/>
+          <Button Classes="rail" x:Name="Guide" Content="Guided walkthrough" HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center" Foreground="White" Background="Transparent" BorderBrush="#587477" Padding="10"/>
+          <TextBlock Text="LOCAL PRACTICE   /   0.38" Foreground="#AEC8C9" FontSize="11" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*,Auto">
+      <Border Background="White" Padding="28,16">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+          <TextBox x:Name="Search" Watermark="Find a print, collector, order or job    ·    Ctrl+F" Padding="13,9"
+                   AutomationProperties.Name="Search across the workspace" CornerRadius="7"/>
+          <Button Grid.Column="1" x:Name="ReloadButton" Padding="15,9" Background="#E6EEEB" Content="Refresh   F5"/>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="28,22,28,20" ColumnSpacing="15">
+        <StackPanel Spacing="5">
+          <TextBlock x:Name="Heading" FontSize="28" FontWeight="SemiBold"/>
+          <TextBlock x:Name="Subheading" Foreground="#516867" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Button Grid.Column="1" x:Name="Primary" Background="#17695F" Foreground="White" Padding="18,12" VerticalAlignment="Center" FontWeight="SemiBold"/>
+      </Grid>
+      <TextBlock Grid.Row="2" x:Name="Warning" Margin="28,0,28,12" Foreground="#943F26" TextWrapping="Wrap"/>
+      <ScrollViewer Grid.Row="3" x:Name="Body" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="28,0,28,24" Spacing="20">
+          <UniformGrid Columns="4" Rows="1" x:Name="Totals" Margin="-5,0"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="8">
+              <TextBlock x:Name="ListTitle" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <StackPanel x:Name="Rows" Spacing="7"/>
+            </StackPanel>
+            <Border Grid.Column="1" x:Name="Spotlight" Width="277" VerticalAlignment="Top" Margin="20,0,0,0" CornerRadius="10" Background="White" Padding="16">
+              <StackPanel Spacing="8">
+                <TextBlock Text="GALLERY STOCK" FontSize="11" LetterSpacing="2" FontWeight="SemiBold" Margin="0,0,0,7"/>
+                <Border Background="#49382C" Padding="7">
+                  <Border BorderBrush="#C8A46B" BorderThickness="2" Background="#FAF6E9" Padding="14">
+                    <Border x:Name="Preview" Height="115" ClipToBounds="True"/>
+                  </Border>
+                </Border>
+                <TextBlock Text="Invented Sky" FontSize="19" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                <TextBlock Text="Eden Lake" Foreground="#566D70"/>
+                <StackPanel x:Name="Marks" Spacing="4"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Row="4" Background="#E1EAE6" Padding="28,10">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Text="Fictional records   /   This computer only" FontSize="12"/>
+          <TextBlock Grid.Column="1" x:Name="StatusLine" FontSize="12"/>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

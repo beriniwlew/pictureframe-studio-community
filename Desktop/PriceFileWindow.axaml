@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="PictureFrame.PriceFileWindow" Title="PictureFrame Studio · Review supplier CSV"
+ Width="960" Height="690" MinWidth="875" MinHeight="575" WindowStartupLocation="CenterOwner"
+ FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F3F4EE" Foreground="#18393E">
+ <Window.Styles>
+  <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style Selector="TextBlock.small"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#49666A"/></Style>
+  <Style Selector="Button"><Setter Property="Padding" Value="14,9"/></Style>
+  <Style Selector="Button.primary"><Setter Property="Background" Value="#196E62"/><Setter Property="Foreground" Value="White"/></Style>
+ </Window.Styles>
+ <Grid RowDefinitions="Auto,Auto,*,Auto">
+  <Border Background="#15393E" Padding="22,16">
+   <Grid ColumnDefinitions="*,Auto">
+    <StackPanel Spacing="4">
+     <TextBlock Text="PRACTICE   /   SUPPLIER COSTS" FontSize="11" Foreground="#F4CF8D" LetterSpacing="1"/>
+     <TextBlock Text="Review a price file" FontSize="23" FontWeight="SemiBold" Foreground="White"/>
+    </StackPanel>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9">
+     <Button Name="Errors" Content="Try mismatches" Background="#E3EDE9"/>
+     <Button Name="Sample" Content="Load sample" Background="#E3EDE9"/>
+     <Button Name="OpenCsv" Content="Open practice CSV" Background="#F4CF8D"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <StackPanel Grid.Row="1" Margin="22,15,22,10" Spacing="9">
+   <TextBlock Text="Use the Studio template and fictional data only. Check the purchase unit against a matching invoice."/>
+   <Grid ColumnDefinitions="*,Auto">
+    <TextBlock Name="Source" FontWeight="SemiBold" FontSize="18"/>
+    <TextBlock Name="Counts" Grid.Column="1" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   </Grid>
+  </StackPanel>
+  <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15" Margin="22,0">
+   <Grid RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="66,*,132,96,96,100" Margin="0,0,18,8">
+     <TextBlock Classes="small" Text="LINE"/>
+     <TextBlock Classes="small" Grid.Column="1" Text="PRODUCT"/>
+     <TextBlock Classes="small" Grid.Column="2" Text="COST COLUMN"/>
+     <TextBlock Classes="small" Grid.Column="3" Text="BEFORE"/>
+     <TextBlock Classes="small" Grid.Column="4" Text="AFTER"/>
+     <TextBlock Classes="small" Grid.Column="5" Text="CHANGE"/>
+    </Grid>
+    <ScrollViewer Grid.Row="1" Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Name="Rows"/>
+    </ScrollViewer>
+   </Grid>
+  </Border>
+  <StackPanel Grid.Row="3" Margin="22,12,22,18" Spacing="9">
+   <TextBlock Text="LengthCost for moulding by the foot. UnitCost for sheets and kits. Chop, box and retail prices are ignored." Classes="small"/>
+   <TextBlock Name="Status" FontWeight="SemiBold"/>
+   <Grid ColumnDefinitions="*,Auto,Auto">
+    <CheckBox Name="Checked" Content="I checked the date, cost columns and units."/>
+    <Button Name="Apply" Grid.Column="1" Classes="primary" Content="Save changed costs"/>
+    <Button Name="Cancel" Grid.Column="2" Content="Cancel" Margin="10,0,0,0"/>
+   </Grid>
+  </StackPanel>
+ </Grid>
+</Window>

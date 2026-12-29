@@ -1,0 +1,73 @@
+PICTUREFRAME STUDIO 0.38  /  START HERE
+
+On Linux x64, close older practice versions and run PictureFrame Studio.sh.
+Keep the app folder beside the launcher. Use fictional examples only.
+This workspace reuses saved practice records on this computer. It does
+not send messages, charge customers or change a store.
+
+Try the customer directory
+
+1. Press Ctrl+4. Open Aspen D01. Look for Collector C01, then go back
+   and open Aspen D04. D04 handles framing only. Use the references to
+   distinguish these sample profiles. The same alias can also appear on
+   a separate ticket. Directory.png and Profile.png show fictional examples.
+   Your actual practice history depends on your saved records.
+2. From D04, choose New estimate. Save the design, then choose Review for
+   job. Check that D04 is still selected. Switch to D01. Even though the
+   name stays the same, switching references clears any approval.
+3. Close the review to leave the job unaccepted. The saved design remains.
+   For a longer trial, accept a fictional job under D04 instead. Use an
+   invented piece, a future date and a made-up pickup claim. Keep the claim
+   separately. Accepted practice jobs remain in the local history.
+4. Return to Customers. The accepted ticket belongs only to D04. D01 has
+   its own print history. Use Manage on D01 to try a request for AP 7/10.
+   Press F1 for definitions. Press Esc in a profile to return to the list.
+
+Starting over or reopening a saved design clears the suggested profile.
+Check the selection again when accepting a job. An alias-only job stays
+unlinked, even if the name matches. Customer references cannot authorize
+pickup. Use this version to see the references on newly accepted jobs.
+
+Try one handoff in two minutes
+
+1. From Today, press Ctrl+F and type SK-703. Open the row. Check that
+   the selected print is AP 7/10, the artist’s proof of Invented Sky.
+2. Press F1. Search for hold. Compare a collector’s hold with a condition
+   hold on a framing job. Close the glossary. The same proof should remain
+   selected. Glossary.txt contains the same definitions for offline reading.
+3. If the proof needs confirmation, practice confirming the label, location
+   and condition. Otherwise leave it alone. Close the editor. The search
+   should still show the proof and its current status.
+4. Press Esc to clear the search. Go to Financial performance and choose
+   History for the proof. Check the label before entering figures. Back
+   out to Today. No physical inventory or real prices have changed.
+
+Try the next task
+
+Ctrl+1   Today. The queue shows open work. F5 refreshes saved records.
+Ctrl+2   Sales counter. Start a design or open a job for intake or pickup.
+Ctrl+3   Artwork & inventory. Check the exact gallery copy or move it.
+Ctrl+4   Customers. Open a profile and use Manage for collector requests.
+Ctrl+5   Purchasing. Place a practice order or receive the matching mark.
+Ctrl+6   Framing & production. Follow a customer ticket or a gallery print.
+Ctrl+7   Financial performance. Compare direct costs and profit by copy.
+Ctrl+8   Settings & suppliers. Review retail rules and practice material costs.
+
+Close the editor before switching sections. Save changes you want to keep.
+Use F1 in an editor to look up a term without closing your work.
+Try a print label, marking, collector alias, PO number, ticket or ART tag
+in workspace search. It excludes pickup claims. Search works across sections.
+
+Which records belong together?
+
+Saved copies, holds, purchase receipts and print histories share a gallery
+journal. Customer framing jobs have their own tickets and custody history.
+Move a passed customer piece to the counter in Jobs. A zero balance still
+requires release. The gallery profit report covers gallery prints only.
+
+The sample catalog has temporary stock exercises. The guided walkthrough
+has separate job records. For that exercise, read Guided Practice.txt
+and Walkthrough.pdf. Those instructions describe the earlier guided trial.
+
+When you finish, note which task you started, where you expected to find
+it, whether you returned to the same item and any term that was unclear.

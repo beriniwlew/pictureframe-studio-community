@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.CampaignWindow" Title="PictureFrame Studio · Campaign links"
+        Width="1000" Height="740" MinWidth="850" MinHeight="560" WindowStartupLocation="CenterScreen"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F4F4EF" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Padding" Value="18,15"/>
+      <Setter Property="CornerRadius" Value="9"/>
+    </Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#476267"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="66,*">
+    <Border Background="#14353C" Padding="26,0">
+      <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+        <TextBlock Text="Campaign links" FontSize="24" FontWeight="SemiBold" Foreground="White"/>
+        <TextBlock Grid.Column="1" Text="FICTIONAL DATA   /   OFFLINE" LetterSpacing="1.4" FontSize="12"
+                   Foreground="#F4D49F" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="24,20" Spacing="16">
+        <Border Classes="card">
+          <Grid ColumnDefinitions="125,*,1.2*,1.25*,Auto" ColumnSpacing="14">
+            <Border Name="Picture" Height="68" ClipToBounds="True"/>
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Classes="caption" Text="Artist"/>
+              <ComboBox Name="Artists" AutomationProperties.Name="Artist"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <TextBlock Classes="caption" Text="Print"/>
+              <ComboBox Name="Prints" AutomationProperties.Name="Print"/>
+            </StackPanel>
+            <StackPanel Grid.Column="3" Spacing="6">
+              <TextBlock Classes="caption" Text="Campaign name"/>
+              <TextBox Name="TitleInput" Text="Summer preview" AutomationProperties.Name="Campaign name"/>
+            </StackPanel>
+            <Button Name="Reset" Grid.Column="4" Content="Use sample" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+          </Grid>
+        </Border>
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Name="Summary" FontSize="18" FontWeight="SemiBold"/>
+          <TextBlock Grid.Column="1" Name="Period" Foreground="#196E62" VerticalAlignment="Center"/>
+        </Grid>
+        <StackPanel Name="Links" Spacing="12"/>
+        <TextBlock Text="These sample addresses use gallery.example. They won’t open a store. Changes last only until you close this window."
+                   TextWrapping="Wrap" Foreground="#425C60"/>
+        <TextBlock Text="A link can be reshared. Results follow the link and cannot identify who shared it. Untagged visits are excluded."
+                   TextWrapping="Wrap" Foreground="#425C60"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

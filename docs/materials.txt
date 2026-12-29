@@ -1,0 +1,33 @@
+PictureFrame Studio 0.28  /  Practice material costs
+
+Open Material Costs.sh in the extracted Linux x64 folder.
+Use the same account to return to your saved comparisons.
+The other launcher, Start Walkthrough.sh, runs the separate 0.27 job trial.
+
+1. Search for Ivory 32x40. The boards look similar but have different
+   supplier codes. Selecting one chooses which cost to edit. The calculation
+   always compares both boards. All items and costs are fictional.
+
+2. With the original sample costs, a 20 by 14 inch opening, 10% frame waste
+   and a single 3-inch mat, the standard option costs $80.89 in materials
+   and suede costs $89.83. Save comparison.
+
+3. Select IS-01. Enter 48 under USD per sheet. Choose tomorrow as the
+   effective date and Save cost. With today's date still selected at the
+   top, the comparison stays the same. Move View costs on to tomorrow.
+   Suede rises to $93.89 and standard stays at $80.89.
+
+4. Try counting full sheets instead of allocating each sheet by area.
+   Try a 35-inch opening width. The 41-inch blank exceeds the sample sheet.
+   Return to 20 inches and clear the full-sheet checkbox.
+
+5. Open Saved comparisons. Your first copy still shows $89.83 for suede.
+   To correct a cost, add another cost with the same effective date.
+   The previous entry remains in history. New calculations use the last
+   entry for that date until the next effective date.
+
+The starting list is fixed. Dates apply only to this practice notebook.
+Costs exclude labor, overhead, markup, tax and freight. The calculations
+allow rotation and assume area allocation or one sheet per material.
+They do not verify grain, yield, stock on hand or suitability for preservation.
+Use fictional data only. No sales, jobs, pricing rules or cutter files change.

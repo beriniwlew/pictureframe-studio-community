@@ -1,0 +1,39 @@
+PictureFrame Studio 0.35  •  From purchase to sale
+Fictional records only. No supplier, Shopify account or payment system is connected.
+
+1. Close earlier versions. Open Saved Copies.sh and select Purchasing.
+   Use Numbered and change Trial target to 3. With the original practice
+   records, two numbered prints await inspection and the gap is one.
+   Artist’s proofs have their own count.
+
+2. Choose Riverbend Editions. Enter print number 9 and expected cost 80.
+   Save practice order. The open order reduces the gap. It creates no
+   inventory. Close and reopen Purchasing to check that the order remains.
+   If 9 was already used, choose another unused number between 1 and 60.
+
+3. Check the selected order. Enter 8/60 as the marking and 82 as the
+   invoice cost. Try Receive copy. The mismatch must leave the order open.
+   Now enter 9/60. Notice the $2 increase. Check the invoice before you
+   choose Receive copy. An artist’s proof would need its full AP marking.
+
+4. Choose Check SK-P001 (or the new label shown). Check the physical
+   copy in this exercise. Confirm label, location and condition. Look
+   for the purchase reference and supplier in Copy history. The $82
+   acquisition cost should appear in Financial history and in unsold stock.
+
+5. Place a hold. Reopen Purchasing to see how that changes the counts.
+   Try a workshop transfer and framing order, or sell this loose print
+   for $150 before tax. With no additional costs, direct profit is $68.
+
+Target is an exploratory setting for this window. The gap subtracts checked
+available copies, pending on-site checks and open orders from the target.
+Pending items need verification. Only checked available copies can be held.
+Review issues, shows and transfers before ordering. A gap is never an order.
+
+One order covers one exact print of Invented Sky. Use Cancel order twice
+to confirm cancellation of an open order. Received copies cannot be ordered
+again, even after sale. Purchase history preserves the original invoice cost.
+The receipt date starts the acquisition clock.
+
+First use copies the newest earlier journal version available (0.34 through
+0.31) into copies-v5.db once. Later changes stay separate.

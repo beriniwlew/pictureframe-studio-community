@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="PictureFrame.MaterialsWindow" Title="PictureFrame Studio · Material costs"
+ Width="1130" Height="825" MinWidth="975" MinHeight="600" WindowStartupLocation="CenterScreen"
+ FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#193B40" Background="#F3F4EE">
+ <Window.Styles>
+  <Style Selector="TextBlock.label"><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#486469"/></Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="Border.card"><Setter Property="Padding" Value="20"/><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="10"/></Style>
+  <Style Selector="Button"><Setter Property="Background" Value="#196E62"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="15,9"/></Style>
+  <Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,7"/></Style>
+ </Window.Styles>
+ <Grid RowDefinitions="80,*">
+  <Border Background="#15393E" Padding="24,13">
+   <Grid ColumnDefinitions="*,Auto">
+    <StackPanel Spacing="3">
+     <TextBlock Text="PICTUREFRAME STUDIO    /    PRACTICE    0.30" Foreground="#F4CF8D" FontSize="11" LetterSpacing="1"/>
+     <TextBlock Text="Material costs" FontWeight="SemiBold" FontSize="25" Foreground="White"/>
+    </StackPanel>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+     <TextBlock Text="View costs on" Foreground="White" VerticalAlignment="Center"/>
+     <CalendarDatePicker Name="AsOf" Background="White" Width="166" AutomationProperties.Name="View costs on"/>
+     <Button Name="FileReview" Content="Review CSV"/>
+     <Button Name="Manage" Content="Supplier changes"/>
+     <Button Name="Saved" Content="Saved comparisons"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+   <Grid Margin="18" ColumnDefinitions="1.1*,16,*">
+    <StackPanel Spacing="14">
+     <Border Classes="card"><StackPanel Spacing="10">
+      <Grid ColumnDefinitions="*,190">
+       <TextBlock Classes="title" Text="Supplier catalog" VerticalAlignment="Center"/>
+       <TextBox Name="Search" Grid.Column="1" Watermark="Search name or code" AutomationProperties.Name="Find material"/>
+      </Grid>
+      <ListBox Name="ItemsList" Height="304" Background="#FAFAF7" AutomationProperties.Name="Materials">
+       <ListBox.ItemTemplate>
+        <DataTemplate>
+         <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+           <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+           <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="#4C6266"/>
+          </StackPanel>
+          <TextBlock Grid.Column="1" Text="{Binding Price}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+         </Grid>
+        </DataTemplate>
+       </ListBox.ItemTemplate>
+      </ListBox>
+      <Grid ColumnDefinitions="*,Auto">
+       <TextBlock Text="Select a row to edit its cost or try it in the frame." VerticalAlignment="Center" Classes="label" TextWrapping="Wrap"/>
+       <Button Name="UseItem" Content="Use in comparison" Grid.Column="1"/>
+      </Grid>
+     </StackPanel></Border>
+     <Border Classes="card"><StackPanel Spacing="9">
+      <TextBlock Name="Selected" FontSize="16" FontWeight="SemiBold"/>
+      <Grid ColumnDefinitions="*,12,160,12,Auto">
+       <StackPanel><TextBlock Classes="label" Name="Unit"/><TextBox Name="Cost" MaxLength="10" Watermark="0.00" AutomationProperties.Name="New unit cost"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Effective date"/><CalendarDatePicker Name="Effective" AutomationProperties.Name="Effective date"/></StackPanel>
+       <Button Name="Record" Grid.Column="4" Content="Save cost" VerticalAlignment="Bottom"/>
+      </Grid>
+      <TextBlock Name="Notice" TextWrapping="Wrap" Foreground="#86501B"/>
+      <TextBlock Classes="label" Text="COST HISTORY    /    NEWEST ENTRY FIRST"/>
+      <ScrollViewer MaxHeight="125"><TextBlock Name="History" LineHeight="21"/></ScrollViewer>
+     </StackPanel></Border>
+    </StackPanel>
+    <Border Grid.Column="2" Classes="card" VerticalAlignment="Top"><StackPanel Spacing="13">
+     <TextBlock Classes="title" Text="Standard or suede?"/>
+     <TextBlock Name="Recipe" TextWrapping="Wrap" Foreground="#486469"/>
+     <Grid ColumnDefinitions="*,12,*,12,*">
+      <StackPanel><TextBlock Classes="label" Text="Opening width (in)"/><TextBox Name="OpeningW" Text="20" AutomationProperties.Name="Opening width"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Height (in)"/><TextBox Name="OpeningH" Text="14" AutomationProperties.Name="Opening height"/></StackPanel>
+      <StackPanel Grid.Column="4"><TextBlock Classes="label" Text="Frame waste (%)"/><TextBox Name="Waste" Text="10" AutomationProperties.Name="Moulding waste percent"/></StackPanel>
+     </Grid>
+     <CheckBox Name="Whole" Content="Count a full sheet for each sheet material"/>
+     <Border Background="#EEF3EF" CornerRadius="8" Padding="15">
+      <Grid ColumnDefinitions="*,*">
+       <StackPanel Spacing="4"><TextBlock Classes="label" Name="StandardLabel" TextWrapping="Wrap"/><TextBlock Name="Standard" FontSize="26" FontWeight="SemiBold"/></StackPanel>
+       <StackPanel Grid.Column="1" Spacing="4"><TextBlock Classes="label" Name="SuedeLabel" TextWrapping="Wrap"/><TextBlock Name="Suede" FontSize="26" FontWeight="SemiBold"/></StackPanel>
+      </Grid>
+     </Border>
+     <TextBlock Name="Difference" Foreground="#196E62" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap"/>
+     <TextBlock Name="Breakdown" LineHeight="24" TextWrapping="Wrap"/>
+     <Border Height="1" Background="#DCE4DE"/>
+     <TextBlock Text="Fictional purchase costs only. Excludes labor, markup, tax and freight. Check fit, grain and actual waste in the workshop." TextWrapping="Wrap" Foreground="#486469" FontSize="13"/>
+     <Button Name="Freeze" Content="Save comparison"/>
+     <TextBlock Name="Result" TextWrapping="Wrap" Foreground="#196E62"/>
+    </StackPanel></Border>
+   </Grid>
+  </ScrollViewer>
+ </Grid>
+</Window>

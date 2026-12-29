@@ -1,0 +1,27 @@
+PictureFrame Studio 0.31  •  Saved copy practice
+Fictional prints only. This is separate from the Inventory Explorer exercise.
+
+Can two people promise the same print?
+
+1. Open Saved Copies.sh. Choose 7/60 (SK-701). If the record is new,
+   confirm the label, location and condition. Select Hold by phone.
+2. Close the window and reopen Saved Copies.sh. Look for Phone hold
+   and the dated history. Compare 8/60 and AP 7/10. Both are separate.
+3. On 7/60, choose Hold at counter. The phone hold should remain.
+4. Open a second Saved Copies.sh window. Cancel the hold there.
+   In the first window select Review sale. The request
+   should be skipped. Review the updated details, then inspect again.
+
+Optional workshop trip
+Place a new hold. Choose Workshop and Send copy. Close and reopen.
+Try receiving SK-703 instead of SK-701. The trip stays open until the
+label matches. Receive SK-701, send it back to Gallery and receive it
+there. Inspect it again before using Review sale.
+
+Refresh reads changes from other windows. It does not erase the exercise.
+Cancel a hold to release it. A sold copy must be returned and inspected.
+All changes stay in the same local user account on this computer.
+The regular Practice a stock hold screen still starts fresh.
+
+This exercise records movement only. It does not create a framing job,
+take a payment or update Shopify. Never use it for customer promises.

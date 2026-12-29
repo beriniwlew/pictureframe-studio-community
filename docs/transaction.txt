@@ -1,0 +1,48 @@
+PictureFrame Studio v0.26
+One practice job from design to pickup
+
+Use only the v0.26 folder. All names, payments and handoffs are fictional.
+There is no undo for a completed practice job. Start with a fresh design.
+If you have a prepared job and remember its claim reference, skip to step 3.
+
+1. Accept a design
+   Open Design a Frame.sh. Keep the sample design, choose Save design,
+   then Review for job. Use River, Harbor watercolor, claim BLUE-14,
+   a future promise date and a $100 deposit (or less than the total).
+   Approve the design and choose Accept as job.
+   Write down the assigned ART tag and the claim reference separately.
+   The claim reference will be hidden after acceptance.
+
+2. Receive and prepare
+   In Jobs, select Receive artwork. Enter the assigned ART tag and a
+   fictional staff alias. Choose Workshop and Clear after inspection.
+   Record receipt. Open Workshop queue. Confirm the design matches
+   and materials are set aside. Enter tag and alias and save checks.
+
+3. Finish and inspect
+   Start work. Use the ART tag and a fictional staff alias for each step.
+   Choose Finish for inspection and describe the work.
+   Try Fail and request rework. Enter "Dust under glazing."
+   Finish again with "Cleaned and resealed." Pass inspection with a note.
+   Expect Awaiting counter transfer.
+
+4. Transfer
+   Close the workshop window. In Jobs, select Move artwork and record
+   arrival at Counter. Look for Ready for pickup.
+
+5. Settle
+   Choose Customer pickup. Try a wrong claim first. The balance should
+   stay unchanged. Enter BLUE-14 (or your original claim), the ART tag,
+   an alias and the exact balance displayed. Record simulated payment.
+   Close and reopen Customer pickup. The amount due should still be zero.
+   A fully covered deposit skips the payment step.
+
+6. Release
+   Enter the claim and tag again with a staff alias. Choose Verify claim
+   and tag. Check the fictional handoff box, then choose Record pickup.
+   Save receipt PDF to a new filename. Return to Jobs and reopen
+   Practice receipt. The job should show Picked up and no move action.
+
+For a new hold or unexpected move, refresh Jobs. Resolve the problem,
+return the piece to Workshop, repeat the checks, resume and inspect
+again. A recorded final payment remains credited.

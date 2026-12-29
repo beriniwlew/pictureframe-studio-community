@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.PrintFinanceWindow" Title="PictureFrame Studio · Print finances"
+        Width="866" Height="738" MinWidth="740" MinHeight="540" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#18343C" Background="#F7F7F3">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#506669"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="11"/><Setter Property="LetterSpacing" Value="1"/>
+    </Style>
+    <Style Selector="TextBox"><Setter Property="MaxLength" Value="12"/></Style>
+    <Style Selector="Button"><Setter Property="Padding" Value="16,10"/><Setter Property="CornerRadius" Value="5"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="24,16">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="label" Foreground="#F4D49F" Text="FINANCIAL HISTORY   /   FICTIONAL PRINT   /   USD"/>
+        <TextBlock x:Name="Heading" FontWeight="SemiBold" Foreground="White" FontSize="22"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="22,16" Spacing="14">
+        <Grid ColumnDefinitions="1.18*,*" ColumnSpacing="16">
+          <Border x:Name="Inputs" Background="White" CornerRadius="8" Padding="16">
+            <StackPanel Spacing="10">
+              <TextBlock FontWeight="SemiBold" FontSize="17" Text="Direct costs for this copy"/>
+              <TextBlock x:Name="Source" Foreground="#506669"/>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Acquisition"/>
+                  <TextBox x:Name="Acquisition" AutomationProperties.Name="Acquisition cost"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Text="Framing materials"/>
+                  <TextBox x:Name="Materials" AutomationProperties.Name="Framing materials cost"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Spacing="4">
+                  <TextBlock Text="Labor hours"/>
+                  <TextBox x:Name="Hours" AutomationProperties.Name="Total labor hours"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                  <TextBlock Text="Cost per hour"/>
+                  <TextBox x:Name="Rate" AutomationProperties.Name="Internal cost per hour"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Spacing="4">
+                  <TextBlock Text="Other direct costs"/>
+                  <TextBox x:Name="Other" AutomationProperties.Name="Other direct costs"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="1" x:Name="PriceRow" Spacing="4">
+                  <TextBlock Text="Pretax sale price"/>
+                  <TextBox x:Name="Price" Watermark="Required" AutomationProperties.Name="Pretax selling price"/>
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,156">
+                <TextBlock VerticalAlignment="Center" Text="Acquired (optional)"/>
+                <TextBox Grid.Column="1" x:Name="Acquired" Watermark="YYYY-MM-DD" AutomationProperties.Name="Acquisition date"/>
+              </Grid>
+              <Grid x:Name="FormatRow" ColumnDefinitions="*,156">
+                <TextBlock VerticalAlignment="Center" Text="Sold as"/>
+                <ComboBox Grid.Column="1" x:Name="FormatChoice" HorizontalAlignment="Stretch" AutomationProperties.Name="Sold as">
+                  <ComboBoxItem Content="Unknown"/><ComboBoxItem Content="Framed"/><ComboBoxItem Content="Unframed"/>
+                </ComboBox>
+              </Grid>
+              <TextBlock x:Name="Estimate" Foreground="#506669"/>
+              <Button x:Name="UseEstimate" Content="Copy material estimate" Padding="10,6"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="Summary" Grid.Column="1" Background="#E4EDE9" CornerRadius="8" Padding="18">
+            <StackPanel Spacing="10">
+              <TextBlock x:Name="Mode" Classes="label"/>
+              <TextBlock x:Name="Result" FontWeight="SemiBold" FontSize="24"/>
+              <TextBlock x:Name="MarginLine"/>
+              <Separator Background="#B6CDC5" Height="1"/>
+              <TextBlock x:Name="Breakdown" LineHeight="23"/>
+              <TextBlock x:Name="Total" FontWeight="SemiBold" FontSize="17"/>
+              <TextBlock Foreground="#415F5D" Text="Use the gallery’s labor cost per hour. This calculation excludes sales tax and general overhead."/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <TextBlock FontWeight="SemiBold" FontSize="17" Text="Saved history  ·  newest first"/>
+        <StackPanel x:Name="Entries" Spacing="8"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="22,14">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+        <TextBlock x:Name="Notice" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+        <Button x:Name="Dismiss" Grid.Column="1" Content="Close"/>
+        <Button x:Name="SaveFigures" Grid.Column="2" Background="#236B61" Foreground="White"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

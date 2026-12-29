@@ -1,0 +1,164 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:PictureFrame" x:Class="PictureFrame.Explorer" Title="PictureFrame Studio · Inventory Explorer"
+        Width="1140" Height="800" MinWidth="960" MinHeight="660"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#18343C"
+        Background="#F7F7F3" WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="1.3"/>
+      <Setter Property="Foreground" Value="#52686B"/>
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="10,9"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Margin" Value="0,2"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D9ECE6"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="68,*">
+    <Border Background="#14353C" Padding="26,0">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto">
+        <Border BorderBrush="#EBC17E" BorderThickness="2" Width="30" Height="30" Padding="4">
+          <Border BorderBrush="#EBC17E" BorderThickness="1"/>
+        </Border>
+        <TextBlock Grid.Column="1" Text="PictureFrame Studio" VerticalAlignment="Center"
+                   Margin="14,0" FontWeight="SemiBold" FontSize="21" Foreground="White"/>
+        <TextBlock Grid.Column="2" Text="FICTIONAL INVENTORY" Classes="caption"
+                   Foreground="#F4D49F" VerticalAlignment="Center" Margin="0,0,23,0"/>
+        <ThemeVariantScope RequestedThemeVariant="Dark" Grid.Column="3"><CheckBox x:Name="Offline" Content="Simulate offline" Foreground="White"/></ThemeVariantScope>
+        <Button Grid.Column="4" Name="Pricing" Content="Pricing rules" Margin="16,0,0,0" VerticalAlignment="Center" Background="#285259" Foreground="White"/>
+        <Button Grid.Column="5" Name="Performance" Content="Artist performance" Margin="8,0,0,0" VerticalAlignment="Center" Background="#285259" Foreground="White"/>
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" Background="White" BorderBrush="#DCE3DF" BorderThickness="0,0,1,0"
+            Width="322" HorizontalAlignment="Left" Padding="20,26">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto">
+        <TextBlock Text="Inventory Explorer" FontSize="23" FontWeight="SemiBold"/>
+        <TextBox Grid.Row="1" x:Name="Query" Watermark="Title, artist, label or location"
+                 AutomationProperties.Name="Search inventory" Margin="0,20,0,6" Padding="10" />
+        <CheckBox Grid.Row="2" x:Name="OnlyAvailable" Content="Available only"/>
+        <TextBlock Grid.Row="3" x:Name="Count" Classes="caption" Margin="0,22,0,10"/>
+        <ListBox Grid.Row="4" x:Name="Works" AutomationProperties.Name="Artworks"/>
+        <StackPanel Grid.Row="5" Spacing="6" Margin="0,10,0,12">
+          <Button Name="Counter" Content="Design a frame" Background="#196E62" Foreground="White"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,9"/>
+          <Button x:Name="Catalog" Content="Explore artwork hub"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,9"/>
+          <Button x:Name="CheckOrder" Content="Check a framing work order" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,9"/>
+          <Button x:Name="Practice" Content="Practice a stock hold"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,9"/>
+        </StackPanel>
+        <TextBlock Grid.Row="6" Foreground="#52686B" Text="Ctrl+F  Search      Esc  Reset"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1" Margin="322,0,0,0">
+      <StackPanel Margin="32,24" Spacing="12">
+        <Border x:Name="Warning" Background="#FCE8BC" Padding="12" CornerRadius="6" IsVisible="False">
+          <TextBlock Text="Offline simulation · Saved details only. Confirm availability before promising a copy." TextWrapping="Wrap"/>
+        </Border>
+        <TextBlock x:Name="Empty" FontSize="18" Text="Loading inventory…"/>
+        <StackPanel x:Name="Details" Spacing="12" IsVisible="False">
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBlock x:Name="TitleText" FontSize="29" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <ToggleButton Grid.Column="1" x:Name="Compare" Padding="12,8" CornerRadius="6" Margin="0,0,8,0"
+                          Content="Compare frames   F6"/>
+            <ToggleButton Grid.Column="2" x:Name="RecordToggle" Padding="14,8" CornerRadius="6"
+                          Content="Artwork details   F4" AutomationProperties.Name="Show artwork details"/>
+          </Grid>
+          <TextBlock x:Name="Artist" FontSize="15" Foreground="#52686B"/>
+          <StackPanel x:Name="Comparison" Spacing="7" IsVisible="False">
+            <Grid ColumnDefinitions="*,Auto,*,Auto" ColumnSpacing="6">
+              <TextBox Name="DraftName" Watermark="Name this pair" MaxLength="60" AutomationProperties.Name="Draft name"/>
+              <Button Name="SaveDraft" Grid.Column="1" Content="Save both" Background="#196E62" Foreground="White"/>
+              <ComboBox Name="Drafts" Grid.Column="2" PlaceholderText="Saved pairs" HorizontalAlignment="Stretch" AutomationProperties.Name="Saved pairs for this edition"/>
+              <Button Name="OpenDraft" Grid.Column="3" Content="Open pair"/>
+            </Grid>
+            <StackPanel Name="ReplacePrompt" Orientation="Horizontal" Spacing="8" IsVisible="False">
+              <Button Name="KeepPair" Content="Keep editing"/>
+              <Button Name="ReplacePair" Content="Discard edits and open"/>
+            </StackPanel>
+            <TextBlock Name="DraftMessage" TextWrapping="Wrap" Foreground="#425E60" FontSize="13"/>
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+              <TextBlock Name="RateLabel" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+              <Button Grid.Column="1" Name="RefreshRates" Content="Use latest costs"/>
+              <Button Grid.Column="2" Name="EditRates" Content="Material costs" Background="#18343C" Foreground="White"/>
+            </Grid>
+            <StackPanel Name="RateEditor" IsVisible="False" Spacing="6" Margin="0,10">
+              <TextBlock FontSize="18" FontWeight="SemiBold" Text="Material costs · practice USD"/>
+              <TextBlock TextWrapping="Wrap" Text="Edit the latest local rates. Saving updates both previews and future designs. Older saved pairs keep their costs."/>
+              <TextBlock Classes="caption" Text="MOULDING   /   PRODUCT CODE   /   USD PER LINEAR FOOT"/>
+              <StackPanel Name="RailRows" Spacing="4"/>
+              <TextBlock Classes="caption" Text="MATBOARD   /   PRODUCT CODE   /   USD PER SHEET   /   WIDTH × HEIGHT IN INCHES"/>
+              <StackPanel Name="BoardRows" Spacing="4"/>
+              <WrapPanel>
+                <TextBlock Text="Moulding waste %" VerticalAlignment="Center"/>
+                <TextBox Name="Waste" Width="76" Margin="8,0,16,0" AutomationProperties.Name="Moulding waste percent"/>
+                <CheckBox Name="FullSheet" Content="Use a full sheet per layer"/>
+              </WrapPanel>
+              <TextBlock TextWrapping="Wrap" Text="By area uses the entire mat rectangle, including the opening. Leave unknown costs blank. Use 0 only for free items."/>
+              <TextBlock Name="RateErrorText" Foreground="#903D29" TextWrapping="Wrap"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="ApplyRates" Content="Save costs and update both" Background="#196E62" Foreground="White"/>
+                <Button Name="CancelRates" Content="Cancel"/>
+              </StackPanel>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+              <local:FrameChoice x:Name="LeftChoice"/>
+              <local:FrameChoice Grid.Column="1" x:Name="RightChoice"/>
+            </Grid>
+            <TextBlock TextWrapping="Wrap" Text="Fictional estimates only · Save before switching artwork or closing · No orders or catalog changes" Foreground="#52686B" FontSize="13"/>
+          </StackPanel>
+          <Grid x:Name="Overview" ColumnDefinitions="*,232" Margin="0,6">
+            <Border x:Name="Preview" Height="204" ClipToBounds="True" CornerRadius="7"/>
+            <Border Grid.Column="1" Padding="20,0,0,0" VerticalAlignment="Center">
+              <StackPanel Spacing="9">
+                <TextBlock Classes="caption" x:Name="SummaryLabel"/>
+                <TextBlock x:Name="Totals" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Classes="caption" Text="FRAME OPTION" Margin="0,10,0,0"/>
+                <TextBlock x:Name="Frame" TextWrapping="Wrap"/>
+                <StackPanel x:Name="RunSize" Spacing="6" IsVisible="False">
+                  <TextBlock Classes="caption" Text="FULL EDITION"/>
+                  <TextBlock x:Name="EditionText" TextWrapping="Wrap"/>
+                </StackPanel>
+                <TextBlock Text="Sample snapshot · Dec 22, 2026" FontSize="12" Foreground="#52686B" Margin="0,8,0,0"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+          <TextBlock x:Name="Process" TextWrapping="Wrap" IsVisible="False"/>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Physical copies" FontSize="19" FontWeight="SemiBold"/>
+            <TextBlock Grid.Column="1" x:Name="ComparisonSummary" VerticalAlignment="Center" Foreground="#52686B"/>
+          </Grid>
+          <Grid ColumnDefinitions="*,*,1.5*,1.3*" Margin="10,4,10,0">
+            <TextBlock Classes="caption" Text="EDITION"/>
+            <TextBlock Classes="caption" Grid.Column="1" Text="LABEL"/>
+            <TextBlock Classes="caption" Grid.Column="2" Text="STATUS"/>
+            <TextBlock Classes="caption" Grid.Column="3" Text="LOCATION"/>
+          </Grid>
+          <ListBox x:Name="Copies" AutomationProperties.Name="Matching physical copies"/>
+          <Border Background="#E8EDE9" CornerRadius="6" Padding="15">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="caption" x:Name="HistoryLabel"/>
+              <TextBlock x:Name="History" TextWrapping="Wrap"/>
+              <StackPanel x:Name="RecordPanel" Spacing="8" IsVisible="False">
+                <TextBlock x:Name="Earlier" TextWrapping="Wrap"/>
+                <Border Height="1" Background="#C9D8D1" Margin="0,3"/>
+                <TextBlock x:Name="SourceRecord" TextWrapping="Wrap"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

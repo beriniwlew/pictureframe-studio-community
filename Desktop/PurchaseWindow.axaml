@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.PurchaseWindow" Title="PictureFrame Studio · Purchasing"
+        Width="974" Height="760" MinWidth="840" MinHeight="540" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F4F4EF" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="Border.card"><Setter Property="Background" Value="White"/><Setter Property="Padding" Value="18,14"/><Setter Property="CornerRadius" Value="8"/></Style>
+    <Style Selector="TextBlock.heading"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.note"><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#51676B"/></Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+    <Style Selector="Button"><Setter Property="Padding" Value="14,9"/><Setter Property="CornerRadius" Value="5"/></Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="#236B61"/><Setter Property="Foreground" Value="White"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="24,16">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="4">
+          <TextBlock Foreground="#F4D49F" FontSize="12" LetterSpacing="1" Text="PURCHASING   /   FICTIONAL PRACTICE   /   USD"/>
+          <TextBlock Foreground="White" FontWeight="SemiBold" FontSize="23" Text="Invented Sky   ·   Eden Lake"/>
+        </StackPanel>
+        <Button Grid.Column="1" Background="#31565A" Foreground="White" x:Name="RefreshOrders" Content="Refresh"/>
+        <Button Grid.Column="2" Background="#31565A" Foreground="White" x:Name="Done" Content="Close"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel x:Name="Workspace" Spacing="14" Margin="20,16">
+        <Border Classes="card" Background="#DFEEE7">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="185,Auto,90,*" ColumnSpacing="12">
+              <ComboBox x:Name="Run" AutomationProperties.Name="Edition type">
+                <ComboBoxItem Content="Numbered · 60"/><ComboBoxItem Content="Artist’s proofs · 10"/>
+              </ComboBox>
+              <TextBlock Grid.Column="1" Text="Trial target" VerticalAlignment="Center"/>
+              <ComboBox Grid.Column="2" x:Name="Target" AutomationProperties.Name="Trial stock target"/>
+              <TextBlock x:Name="Advice" Grid.Column="3" Classes="heading" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock x:Name="Counts"/>
+            <TextBlock Classes="note" Text="Check pending copies and open orders before buying. Held or away copies do not count toward this trial target."/>
+          </StackPanel>
+        </Border>
+        <Grid ColumnDefinitions="*,1.18*" ColumnSpacing="14">
+          <Border x:Name="OrderPanel" Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Text="1   Order one copy" Classes="heading"/>
+              <TextBlock x:Name="OrderRun" Classes="note"/>
+              <TextBlock Text="Supplier"/>
+              <ComboBox x:Name="Supplier" AutomationProperties.Name="Fictional supplier"/>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="Print number"/>
+                  <TextBox x:Name="Number" MaxLength="3" Watermark="9" AutomationProperties.Name="Print number"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Text="Expected cost"/>
+                  <TextBox x:Name="Expected" MaxLength="10" Watermark="80.00" AutomationProperties.Name="Expected cost"/>
+                </StackPanel>
+              </Grid>
+              <Button x:Name="Order" Content="Save practice order" Classes="primary"/>
+              <TextBlock Classes="note" Text="Saved here only. Nothing is sent to the supplier."/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="ReceiptPanel" Grid.Column="1" Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Text="2   Receive a delivery" Classes="heading"/>
+              <TextBlock Classes="note" Text="Open orders across both runs"/>
+              <ComboBox x:Name="OpenOrders" PlaceholderText="No orders awaiting delivery" AutomationProperties.Name="Open orders"/>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="Marking on print"/>
+                  <TextBox x:Name="Mark" Watermark="9/60 or AP 9/10" MaxLength="18" AutomationProperties.Name="Marking on print"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Text="Invoice cost"/>
+                  <TextBox x:Name="Actual" MaxLength="10" Watermark="82.00" AutomationProperties.Name="Invoice cost"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock x:Name="Variance" Classes="note" MinHeight="20"/>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="Receive" Classes="primary" Content="Receive copy"/>
+                <Button x:Name="Cancel" Content="Cancel order"/>
+              </StackPanel>
+              <TextBlock Classes="note" Text="Received prints need a physical check before you can promise them."/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="heading" Text="Purchase history"/>
+            <StackPanel x:Name="Rows" Spacing="8"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="22,14">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <TextBlock x:Name="Message" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+        <Button Grid.Column="1" x:Name="OpenPrint" IsVisible="False" Classes="primary"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

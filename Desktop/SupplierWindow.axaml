@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="PictureFrame.SupplierWindow" Title="PictureFrame Studio · Supplier changes"
+ Width="790" Height="675" MinWidth="690" MinHeight="480" WindowStartupLocation="CenterOwner"
+ FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F3F4EE" Foreground="#18393E">
+ <Window.Styles>
+  <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style Selector="TextBlock.label"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style Selector="Button.action"><Setter Property="Padding" Value="16,10"/><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#196E62"/></Style>
+ </Window.Styles>
+ <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+ <StackPanel Spacing="16" Margin="24">
+  <TextBlock Text="Supplier changes" FontSize="24" FontWeight="SemiBold"/>
+  <Grid ColumnDefinitions="*,16,180">
+   <StackPanel Spacing="6">
+    <TextBlock Classes="label" Text="What would you like to do?"/>
+    <ComboBox Name="Mode" SelectedIndex="0" HorizontalAlignment="Stretch" AutomationProperties.Name="Operation">
+     <ComboBoxItem Content="Update a price list"/>
+     <ComboBoxItem Content="Add a product"/>
+     <ComboBoxItem Content="Discontinue or restore the selected item"/>
+    </ComboBox>
+   </StackPanel>
+   <StackPanel Grid.Column="2" Spacing="6">
+    <TextBlock Classes="label" Text="Effective date"/>
+    <CalendarDatePicker Name="Day" AutomationProperties.Name="Effective date"/>
+   </StackPanel>
+  </Grid>
+  <Border Padding="18" Background="White" CornerRadius="10">
+   <StackPanel Spacing="12">
+    <StackPanel Name="Batch" Spacing="9">
+     <Grid ColumnDefinitions="*,Auto">
+      <ComboBox Name="Source" HorizontalAlignment="Stretch" AutomationProperties.Name="Supplier"/>
+      <Button Name="Example" Grid.Column="1" Content="Load sample rows" Margin="12,0,0,0"/>
+     </Grid>
+     <TextBlock Classes="label" Text="Paste four columns without headings, separated by commas or tabs."/>
+     <TextBlock Text="Supplier code, unit (sheet, ft or kit), USD, cost. Missing products stay unchanged."/>
+     <TextBox Name="Paste" Height="120" AcceptsReturn="True"  FontFamily="monospace" Watermark="I-01,sheet,USD,18.00" AutomationProperties.Name="Price rows"/>
+    </StackPanel>
+    <StackPanel Name="NewItem" Spacing="12" IsVisible="False">
+     <Grid ColumnDefinitions="*,16,*">
+      <StackPanel><TextBlock Classes="label" Text="Supplier"/><TextBox Name="Supplier" MaxLength="32" Watermark="Alder Paper"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Product code"/><TextBox Name="Code" MaxLength="24" Watermark="S-34"/></StackPanel>
+     </Grid>
+     <Grid ColumnDefinitions="*,16,*">
+      <StackPanel><TextBlock Classes="label" Text="Product name or color"/><TextBox Name="Product" MaxLength="36" Watermark="Midnight blue"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Material type"/><ComboBox Name="Kind" HorizontalAlignment="Stretch"/></StackPanel>
+     </Grid>
+     <Grid ColumnDefinitions="*,12,*,12,*">
+      <StackPanel><TextBlock Name="CostLabel" Classes="label"/><TextBox Name="Price" Watermark="24.00"/></StackPanel>
+      <StackPanel Name="WidthField" Grid.Column="2"><TextBlock Name="WidthLabel" Classes="label"/><TextBox Name="Wide" Text="32"/></StackPanel>
+      <StackPanel Name="HeightField" Grid.Column="4"><TextBlock Classes="label" Text="Height (in)"/><TextBox Name="High" Text="40"/></StackPanel>
+     </Grid>
+     <TextBlock Text="Use fictional products only. Each supplier and code identifies one fixed specification. Use a new code for a different size or surface."/>
+    </StackPanel>
+    <StackPanel Name="Lifecycle" IsVisible="False" Spacing="8">
+     <TextBlock Name="Target" FontSize="17" FontWeight="SemiBold"/>
+     <TextBlock Text="Choose the item on the main screen before opening this window. Earlier costs and saved comparisons remain available."/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <StackPanel Orientation="Horizontal" Spacing="12">
+   <Button Name="Preview" Content="Review changes" Classes="action"/>
+   <Button Name="Commit" Content="Confirm and save" IsEnabled="False" Classes="action"/>
+   <Button Name="Cancel" Content="Cancel" Padding="16,10"/>
+  </StackPanel>
+  <Border Background="#E1EBE5" CornerRadius="8" Padding="15">
+   <TextBlock Name="Review" LineHeight="22" Text="Review the date, products and costs before saving. No changes yet."/>
+  </Border>
+ </StackPanel>
+ </ScrollViewer>
+</Window>

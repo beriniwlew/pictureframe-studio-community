@@ -1,0 +1,151 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.HoldPractice" Title="PictureFrame Studio · Stock practice"
+        Width="960" Height="815" MinWidth="810" MinHeight="570" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#18343C" Background="#F7F7F3">
+  <Window.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#506669"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="LetterSpacing" Value="1.1"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="12,9"/>
+      <Setter Property="CornerRadius" Value="5"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Padding="26,18" Background="#14353C">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="5">
+          <TextBlock Classes="label" Foreground="#F4D49F" Text="FICTIONAL EXERCISE   /   INVENTORY"/>
+          <TextBlock FontSize="23" Foreground="White" FontWeight="SemiBold" Text="Can we promise this print?"/>
+        </StackPanel>
+        <ThemeVariantScope Grid.Column="1" RequestedThemeVariant="Dark">
+          <StackPanel Orientation="Horizontal" Spacing="18" VerticalAlignment="Center">
+            <TextBlock x:Name="ReviewHere" Text="1 copy under review" Foreground="#F4D49F" VerticalAlignment="Center" IsVisible="False"/>
+            <Button x:Name="Review" IsVisible="False" Background="#FCE8BC" Foreground="#643B0F"
+                    ToolTip.Tip="Show the next copy with a problem or pending recheck"/>
+            <CheckBox x:Name="Offline" Content="Simulate offline" Foreground="White"/>
+          </StackPanel>
+        </ThemeVariantScope>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="26,20" Spacing="16">
+        <Grid ColumnDefinitions="104,*,Auto,Auto" ColumnSpacing="16">
+          <Border x:Name="Preview" Height="56" CornerRadius="5" ClipToBounds="True"/>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+            <TextBlock x:Name="PracticeTitle" Text="Invented Sky" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock Text="Eden Lake   /   Limited edition and artist’s proofs" TextWrapping="Wrap"/>
+          </StackPanel>
+          <Button x:Name="Purchasing" Grid.Column="2" Content="Purchasing" IsVisible="False" VerticalAlignment="Center"/>
+          <ComboBox Grid.Column="3" x:Name="Labels" Width="228" VerticalAlignment="Center"
+                    AutomationProperties.Name="Physical copy"/>
+        </Grid>
+        <Border Background="White" Padding="18,14" CornerRadius="7">
+          <Grid ColumnDefinitions="1.25*,*,*,*">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="AVAILABILITY"/>
+              <TextBlock x:Name="Status" FontSize="16" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Classes="label" Text="LAST LOCATION"/>
+              <TextBlock x:Name="Location" FontSize="16"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <TextBlock Classes="label" Text="COMMITMENT"/>
+              <TextBlock x:Name="Commitment" FontSize="16"/>
+            </StackPanel>
+            <StackPanel Grid.Column="3" Spacing="6">
+              <TextBlock Classes="label" Text="PHYSICAL CHECK"/>
+              <TextBlock x:Name="Checked" FontSize="16"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Background="#E4EAE7" Padding="16,12" CornerRadius="7">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+              <TextBlock Classes="label" x:Name="RouteLabel" Text="MOVE COPY"/>
+              <TextBlock x:Name="Route" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <ComboBox x:Name="Destination" Width="178" Background="White" PlaceholderText="Destination"
+                        AutomationProperties.Name="Destination"/>
+              <Button x:Name="Move" Content="Send copy"/>
+              <TextBox x:Name="Scan" Width="176" Background="White" Watermark="Type or scan label"
+                       AutomationProperties.Name="Label on received copy"/>
+              <Button x:Name="Receive" Content="Confirm arrival"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border x:Name="FinancePanel" IsVisible="False" Background="White" Padding="16,9" CornerRadius="7">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+            <TextBlock x:Name="FinanceSummary" VerticalAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold"/>
+            <Button x:Name="Finances" Grid.Column="1" Content="Financial history"/>
+            <Button x:Name="Profitability" Grid.Column="2" Content="Gallery profitability" Foreground="White" Background="#236B61"/>
+          </Grid>
+        </Border>
+        <Border x:Name="FramePanel" IsVisible="False" Background="White" Padding="16,12" CornerRadius="7">
+          <StackPanel Spacing="7">
+            <TextBlock x:Name="FrameTitle" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock x:Name="FrameSpec" TextWrapping="Wrap" Foreground="#506669"/>
+            <TextBlock x:Name="FrameCost" TextWrapping="Wrap" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button x:Name="StandardOrder" Background="#236B61" Foreground="White"/>
+              <Button x:Name="SuedeOrder"/>
+              <Button x:Name="FinishOrder" Content="Ready for inspection"/>
+              <Button x:Name="PassOrder" Content="Pass inspection" Background="#236B61" Foreground="White"/>
+              <Button x:Name="FailOrder" Content="Needs rework"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border x:Name="Advice" Background="#E1EEE8" Padding="16,12" CornerRadius="6">
+          <TextBlock x:Name="Hint" FontSize="15" TextWrapping="Wrap" LineHeight="22" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Try a decision" FontWeight="SemiBold" FontSize="18"/>
+            <Button x:Name="Verify" Content="Confirm label, location and condition" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"/>
+            <Grid x:Name="ReportRow" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <ComboBox x:Name="Reason" PlaceholderText="What went wrong?" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Physical check problem"/>
+              <Button x:Name="Report" Grid.Column="1" Content="Flag copy"/>
+            </Grid>
+            <Button x:Name="ResolveIssue" Content="Mark resolved and recheck" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center" IsVisible="False"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+              <Button x:Name="Phone" Content="Hold by phone" HorizontalAlignment="Stretch"/>
+              <Button x:Name="Counter" Content="Hold at counter" Grid.Column="1" HorizontalAlignment="Stretch"/>
+              <Button x:Name="Sell" Content="Sell to holder" Grid.Row="1" HorizontalAlignment="Stretch"/>
+              <Button x:Name="CancelHold" Content="Cancel hold" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"/>
+              <Button x:Name="ReturnBuyer" Content="Receive buyer return" Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Stretch"/>
+            </Grid>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="HistoryTitle" FontWeight="SemiBold" FontSize="18" VerticalAlignment="Center"/>
+              <Button x:Name="Transfers" Grid.Column="1" Padding="7,4" Content="In transit" IsVisible="False"
+                      ToolTip.Tip="Go to the next copy awaiting arrival"/>
+            </Grid>
+            <Border Background="White" Padding="14" CornerRadius="6">
+              <ScrollViewer x:Name="HistoryScroll" MaxHeight="218">
+                <StackPanel x:Name="History" Spacing="10"/>
+              </ScrollViewer>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="26,14">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+        <TextBlock x:Name="Storage" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#506669" Text="Practice only. Closing discards all three copies’ changes."/>
+        <Button Grid.Column="1" x:Name="Collectors" IsVisible="False" Content="Collectors"/>
+        <Button Grid.Column="2" x:Name="Restart" Content="Reset exercise"/>
+        <Button Grid.Column="3" x:Name="Exit" Content="Back to inventory" Background="#236B61" Foreground="White"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.IntakeWindow" Title="PictureFrame Studio · Artwork intake"
+        Width="570" Height="700" MinWidth="485" MinHeight="500" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F3F4EF" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="24,16">
+      <StackPanel Spacing="6">
+        <TextBlock Name="Heading" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
+        <TextBlock Name="Subject" Foreground="#F4D49F"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <Border Background="White" CornerRadius="10" Padding="20" Margin="20,16">
+        <StackPanel Spacing="12">
+          <TextBlock Name="Current" Foreground="#196E62" FontWeight="SemiBold"/>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+            <StackPanel Spacing="5">
+              <TextBlock Text="Tag on the artwork"/>
+              <TextBox Name="TagEntry" MaxLength="32" Watermark="Type from the label" AutomationProperties.Name="Tag on artwork"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5">
+              <TextBlock Text="Practice staff alias"/>
+              <TextBox Name="Staff" MaxLength="32" Watermark="Fictional alias" AutomationProperties.Name="Practice staff alias"/>
+            </StackPanel>
+          </Grid>
+          <StackPanel Name="PlacePanel" Spacing="5">
+            <TextBlock Text="Where is the piece now?"/>
+            <ComboBox Name="Place" PlaceholderText="Choose location" AutomationProperties.Name="Current physical location"/>
+          </StackPanel>
+          <StackPanel Name="ConditionPanel" Spacing="5">
+            <TextBlock Text="Condition after inspection"/>
+            <ComboBox Name="Condition" PlaceholderText="Choose condition" AutomationProperties.Name="Condition"/>
+          </StackPanel>
+          <StackPanel Spacing="5">
+            <TextBlock Name="NoteLabel" Text="Notes · Required for a concern or a review"/>
+            <TextBox Name="Note" MaxLength="180" TextWrapping="Wrap" MinHeight="60" AutomationProperties.Name="Condition or movement notes"/>
+          </StackPanel>
+          <TextBlock Text="Practice only. Staff aliases are unverified. Saved entries stay in the history." Foreground="#486166"/>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="22,14">
+      <StackPanel Spacing="10">
+        <TextBlock Name="Message" Foreground="#8C391F" FontWeight="SemiBold"/>
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Button Name="Cancel" Content="Cancel"/>
+          <Button Grid.Column="2" Name="SaveEntry" Content="Record receipt" Background="#196E62" Foreground="White" Padding="16,9"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

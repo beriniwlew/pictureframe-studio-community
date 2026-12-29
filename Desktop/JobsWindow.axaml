@@ -1,0 +1,111 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.JobsWindow" Title="PictureFrame Studio · Jobs" Width="1010" Height="760"
+        MinWidth="860" MinHeight="580" WindowStartupLocation="CenterScreen" Background="#F3F4EF"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="1.1"/><Setter Property="Foreground" Value="#196E62"/>
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="White"/><Setter Property="Padding" Value="20"/>
+      <Setter Property="CornerRadius" Value="10"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="64,*,Auto">
+    <Border Background="#14353C" Padding="24,0">
+      <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+        <TextBlock Name="Heading" Text="Jobs" Classes="title" Foreground="White"/>
+        <TextBlock Grid.Column="1" Text="PRACTICE ONLY   /   FICTIONAL DETAILS" Foreground="#F4D49F" LetterSpacing="1"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" Margin="22" ColumnDefinitions="340,*" ColumnSpacing="18">
+      <ScrollViewer Name="Intake" IsVisible="False" HorizontalScrollBarVisibility="Disabled">
+        <Border Classes="card">
+          <StackPanel Spacing="9">
+            <TextBlock Text="CUSTOMER-OWNED ART" Classes="caption"/>
+            <TextBlock Text="Customer directory (optional)"/>
+            <ComboBox Name="Customer" HorizontalAlignment="Stretch" AutomationProperties.Name="Customer reference"/>
+            <TextBlock Text="Check the reference. A profile never authorizes pickup." Foreground="#486166" FontSize="12"/>
+            <TextBlock Text="Fictional alias"/>
+            <TextBox Name="Alias" MaxLength="32" Watermark="e.g. River" AutomationProperties.Name="Fictional alias"/>
+            <TextBlock Text="Piece description"/>
+            <TextBox Name="Piece" MaxLength="64" Watermark="e.g. Harbor watercolor" AutomationProperties.Name="Piece description"/>
+            <TextBlock Text="Claim reference"/>
+            <TextBox Name="Claim" MaxLength="24" Watermark="e.g. BLUE-14" AutomationProperties.Name="Claim reference"/>
+            <TextBlock Text="Promised date"/>
+            <CalendarDatePicker Name="Due" HorizontalAlignment="Stretch" AutomationProperties.Name="Promised date"/>
+            <TextBlock Text="Simulated deposit (USD)"/>
+            <TextBox Name="Deposit" Text="0" MaxLength="12" AutomationProperties.Name="Simulated deposit"/>
+            <CheckBox Name="Confirmed" Content="Approve this practice design and price"/>
+            <Button Name="Accept" Content="Accept as job" Background="#196E62" Foreground="White"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="14,10"/>
+            <Button Name="Cancel" Content="Back to design" HorizontalAlignment="Center" Background="Transparent"/>
+          </StackPanel>
+        </Border>
+      </ScrollViewer>
+      <Grid Name="Queue" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <TextBlock Name="Count" Classes="caption"/>
+        <ListBox Grid.Row="1" Name="Tickets" AutomationProperties.Name="Jobs by promised date"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+          <Button Name="Refresh" Content="Refresh jobs"/>
+          <Button Name="Workshop" Content="Workshop queue" Background="#196E62" Foreground="White"/>
+        </StackPanel>
+      </Grid>
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="14" Name="Detail" IsVisible="False">
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Name="Stage" Classes="caption"/>
+              <TextBlock Name="Identity" Classes="title"/>
+              <TextBlock Name="Custody" Foreground="#486166"/>
+              <WrapPanel Name="Actions" IsVisible="False">
+                <Button Name="Pickup" IsVisible="False" Content="Customer pickup" Margin="0,0,8,0" Background="#196E62" Foreground="White"/>
+                <Button Name="Receive" Content="Receive artwork" Background="#196E62" Foreground="White"/>
+                <Button Name="MovePiece" Content="Move artwork" Background="#196E62" Foreground="White"/>
+                <Button Name="ReviewPiece" Content="Review condition" Margin="8,0,0,0"/>
+              </WrapPanel>
+            </StackPanel>
+          </Border>
+          <Border Name="LogCard" IsVisible="False" Classes="card">
+            <StackPanel Spacing="9">
+              <TextBlock Classes="caption" Text="PIECE HISTORY   /   OLDEST FIRST"/>
+              <StackPanel Name="Log" Spacing="10"/>
+            </StackPanel>
+          </Border>
+          <Border Background="#14353C" CornerRadius="10" Padding="20,16">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Price before tax" Foreground="White"/>
+                <TextBlock Name="Price" Classes="title" Foreground="White"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Paid (practice)" Foreground="White"/>
+                <TextBlock Name="Paid" Classes="title" Foreground="White"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="4">
+                <TextBlock Text="Balance due" Foreground="#F4D49F"/>
+                <TextBlock Name="Balance" Classes="title" Foreground="#F4D49F"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Name="Version" Classes="caption"/>
+              <TextBlock Name="Description"/>
+              <StackPanel Name="Charges" Spacing="8"/>
+              <TextBlock Name="Comparison" Foreground="#196E62"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <Border Grid.Row="2" Background="#E0EBE6" Padding="22,12">
+      <TextBlock Name="Status" FontWeight="SemiBold"/>
+    </Border>
+  </Grid>
+</Window>

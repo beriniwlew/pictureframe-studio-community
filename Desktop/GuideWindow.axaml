@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ x:Class="PictureFrame.GuideWindow" Title="PictureFrame Studio · Guided practice" Width="670" Height="690"
+ MinWidth="530" MinHeight="450" WindowStartupLocation="CenterScreen" Background="#F3F4EF"
+ FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#14353C">
+ <Window.Styles>
+  <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style Selector="Button"><Setter Property="Padding" Value="16,10"/><Setter Property="Background" Value="#196E62"/><Setter Property="Foreground" Value="White"/></Style>
+ </Window.Styles>
+ <Grid RowDefinitions="86,*">
+  <Border Background="#14353C" Padding="24,15">
+   <StackPanel Spacing="5">
+    <TextBlock Text="Guided practice" FontSize="24" FontWeight="SemiBold" Foreground="White"/>
+    <TextBlock Text="PICTUREFRAME STUDIO   /   0.27   /   FICTIONAL JOBS" Foreground="#F4D49F" LetterSpacing="1"/>
+   </StackPanel>
+  </Border>
+  <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel Margin="22" Spacing="16">
+    <Border Background="White" CornerRadius="10" Padding="18">
+     <StackPanel Spacing="12">
+      <TextBlock Text="Try one design together" FontSize="20" FontWeight="SemiBold"/>
+      <TextBlock Text="Start with Design a frame. Save one sample, then decide whether to continue. Return to Jobs for a saved ticket."/>
+      <WrapPanel>
+       <Button Name="Design" Content="Design a frame" Margin="0,0,10,6"/>
+       <Button Name="Jobs" Content="Jobs" Margin="0,0,10,6"/>
+       <Button Name="Workshop" Content="Workshop" Margin="0,0,0,6"/>
+      </WrapPanel>
+      <TextBlock Text="Have a setup line from your assistant? Paste it to preview a new design."/>
+      <Grid ColumnDefinitions="*,Auto">
+       <TextBox Name="SetupLine" MaxLength="160" Watermark="18 | 12 | Walnut | Ivory | UV" AutomationProperties.Name="Practice setup line"/>
+       <Button Grid.Column="1" Name="PreviewLine" Content="Preview" Margin="8,0,0,0"/>
+      </Grid>
+      <TextBlock Name="Problem" IsVisible="False" Foreground="#86501B"/>
+      <TextBlock Name="Milestone" Foreground="#196E62" FontWeight="SemiBold"/>
+     </StackPanel>
+    </Border>
+    <Border Background="White" CornerRadius="10" Padding="18">
+     <StackPanel Spacing="8">
+      <CheckBox Name="Enable" Content="Write the current practice step for my assistant"/>
+      <TextBlock Text="Optional. Only a preset milestone goes into Guide/Current-step.txt. No ticket details, notes or prices. This does not connect an assistant."/>
+      <TextBlock Name="Status" Foreground="#86501B"/>
+     </StackPanel>
+    </Border>
+    <TextBlock Text="Separate local practice records. Close this window to end the session. Reopen it to find saved designs and tickets."/>
+   </StackPanel>
+  </ScrollViewer>
+ </Grid>
+</Window>

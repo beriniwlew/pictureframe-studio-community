@@ -1,0 +1,38 @@
+PictureFrame Studio 0.33  •  Financial history of one print
+Fictional records only. No payment, accounting entry or store change occurs.
+
+Close earlier versions. Open Saved Copies.sh. On first use, Studio copies
+the 0.32 practice journal if present, otherwise 0.31. Later changes stay
+in their own versions. Use Refresh to see changes from another window.
+
+Try this example with a fresh 7/60 (SK-701) or another unsold copy.
+
+1. Choose Financial history. Enter the totals to date for this print.
+   Acquisition 80, framing materials 75, labor hours 2, cost per hour 25,
+   other direct costs 5. Use the cost to the shop, not the retail rate.
+   Direct cost should be $210. Choose Save costs.
+
+2. Confirm label, location and condition. Choose Hold by phone, then
+   Review sale. Enter 350 before sales tax. Check the $140 direct profit
+   and 40% margin. Close to cancel, or Confirm practice sale to save.
+   Switch to the proof AP 7/10. Its costs and commitments are independent.
+
+3. Reopen the sold copy’s Financial history. Change Other from 5 to 15
+   to include another $10 expense. Save revision. You should see $130
+   profit and both versions in the dated history. Close and reopen to
+   check that the changes survived.
+
+4. Return and reverse $350 simulates a full refund. The copy now has
+   $220 in recorded costs and no active sale. Check the label and condition
+   again. Place another hold and sell for $200. Expect a $20 direct loss.
+   The previous sale, revision and reversal remain in the history.
+
+For a workshop order, follow Gallery Order.txt. Starting a frame flags
+earlier costs for review. Copy material estimate replaces only the
+materials field. Confirm actual usage and include any earlier expenses.
+Enter cumulative hours and the blended cost per hour if rates varied.
+
+A sale requires a checked, held copy. The price can be zero, in which
+case margin is undefined. An older sale with no price stays unknown until
+you supply it. Only the latest saved totals apply. General overhead,
+partial refunds and payment processing are outside this exercise.

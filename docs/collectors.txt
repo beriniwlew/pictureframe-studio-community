@@ -1,0 +1,40 @@
+PictureFrame Studio 0.36  •  A collector asks for a specific print
+Use fictional aliases only. No personal details, email or messages.
+
+Close earlier versions. Open Saved Copies.sh and select Collectors in the
+bottom bar. Three sample profiles share one gallery. Try the following
+with 7/60, or another loose print that has no hold or sale.
+
+1. Choose Aspen and check Eden Lake. Choose 7/60 and Request for Aspen.
+   Switch to Cedar and request the same number. Both requests can coexist.
+   Compare AP 7/10. The proof is a different copy.
+
+2. Choose Aspen again. Select 7/60 and Open SK-701. Confirm its label,
+   location and condition. Reopen Collectors. Check the alias and number,
+   then choose Place phone hold for Aspen. Cedar cannot claim it too.
+   The requests remain open until a sale or explicit removal.
+
+3. Open the copy. You can try the workshop steps in Gallery Order.txt.
+   Choose Review sale. Verify Aspen in the heading. Enter the practice
+   figures and confirm. Reopen Collectors. Aspen's purchase should show
+   the print number and any linked framing details. Only Cedar is still
+   requesting that number. No one has been contacted.
+
+4. Return the print from Saved Copies. Inspect it again before offering it
+   to Cedar. Aspen keeps the returned sale in history. Any new sale to
+   Cedar must use a fresh named hold. No requests are automatically restored.
+
+Try a number not on file, such as 13/60. Add a request, then follow
+Purchasing.txt for that number. Refresh Collectors after each step.
+Expect the request to move from Not on file to On order and then Needs
+confirmation. Receipt never reserves the copy.
+
+Use Collectors to place a named hold. The original hold buttons still
+support anonymous practice. Earlier anonymous activity remains unassigned.
+The request list records interest only. It does not set a priority order.
+The exercise is limited to Invented Sky and its two runs. Actual ownership
+cannot be inferred from a sales history. The other two artists are for
+preference practice only.
+
+First use copies the latest available earlier journal version once, from
+0.35 through 0.31. Subsequent changes stay separate.

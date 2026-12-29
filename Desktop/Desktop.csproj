@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>PictureFrame.Studio</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../docs/glossary.txt" LogicalName="glossary.txt"/>
+    <EmbeddedResource Include="../docs/price-sample.csv" LogicalName="price-sample.csv"/>
+    <EmbeddedResource Include="../docs/price-mismatch.csv" LogicalName="price-mismatch.csv"/>
+    <AvaloniaResource Include="Frames/**" />
+    <ProjectReference Include="../Core/Core.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+</Project>

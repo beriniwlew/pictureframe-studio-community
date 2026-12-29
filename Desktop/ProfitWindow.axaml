@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.ProfitWindow" Title="PictureFrame Studio · Gallery profitability"
+        Width="1100" Height="830" MinWidth="900" MinHeight="550" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F4F4EF" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="Border.card"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="16,12"/></Style>
+    <Style Selector="TextBlock.label"><Setter Property="Foreground" Value="#52686B"/><Setter Property="FontSize" Value="11"/><Setter Property="LetterSpacing" Value="1"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.value"><Setter Property="FontSize" Value="22"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.note"><Setter Property="Foreground" Value="#506669"/><Setter Property="FontSize" Value="13"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*">
+    <Border Background="#14353C" Padding="24,16">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="Scope" Classes="label" Foreground="#F4D49F"/>
+          <TextBlock Text="Gallery profitability" FontSize="23" FontWeight="SemiBold" Foreground="White"/>
+        </StackPanel>
+        <Button Grid.Column="1" x:Name="Switch" Padding="14,9" Background="#F4D49F"/>
+        <Button Grid.Column="2" x:Name="Done" Content="Close" Padding="14,9" Background="#31565A" Foreground="White"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="20,16" Spacing="12">
+        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+          <Border Classes="card"><StackPanel Spacing="5">
+            <TextBlock Classes="label" Text="PRETAX SALES"/><TextBlock Classes="value" x:Name="Sales"/>
+            <TextBlock Classes="note" x:Name="Coverage"/>
+          </StackPanel></Border>
+          <Border Classes="card" Grid.Column="1"><StackPanel Spacing="5">
+            <TextBlock Classes="label" Text="SOLD COPY COSTS"/><TextBlock Classes="value" x:Name="Costs"/>
+            <TextBlock Classes="note" Text="Direct expenses only"/>
+          </StackPanel></Border>
+          <Border Classes="card" Grid.Column="2" Background="#DFEEE7"><StackPanel Spacing="5">
+            <TextBlock Classes="label" Text="DIRECT PROFIT"/><TextBlock Classes="value" x:Name="Profit"/>
+            <TextBlock Classes="note" x:Name="MarginText"/>
+          </StackPanel></Border>
+          <Border Classes="card" Grid.Column="3"><StackPanel Spacing="5">
+            <TextBlock Classes="label" Text="UNSOLD STOCK COST"/><TextBlock Classes="value" x:Name="Stock"/>
+            <TextBlock Classes="note" x:Name="StockCoverage"/>
+          </StackPanel></Border>
+        </Grid>
+        <TextBlock x:Name="Caution" Foreground="#854319" Margin="4,0"/>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <Grid ColumnDefinitions="*,210">
+              <TextBlock Text="Compare results" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <ComboBox x:Name="Group" Grid.Column="1" HorizontalAlignment="Stretch" AutomationProperties.Name="Compare results by">
+                <ComboBoxItem Content="By artist"/><ComboBoxItem Content="By edition"/><ComboBoxItem Content="By framing"/>
+              </ComboBox>
+            </Grid>
+            <StackPanel x:Name="Groups"/>
+            <TextBlock Classes="note" x:Name="Explanation"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="7">
+            <TextBlock Text="Physical copies" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock Classes="note" x:Name="Aging"/>
+            <StackPanel x:Name="Lines"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Classes="note" Text="Current position only. Full returns remove the sale and restore stock cost. Revisions replace earlier amounts. General overhead and sales tax are excluded."/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

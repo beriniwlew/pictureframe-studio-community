@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PictureFrame.ArtistCard">
+  <Border Background="White" Padding="20" CornerRadius="8">
+    <StackPanel Spacing="12">
+      <TextBlock x:Name="Empty" Text="Confirm a title to start the gallery preview." TextWrapping="Wrap"/>
+      <StackPanel x:Name="Body" Spacing="10">
+        <Border x:Name="Picture" CornerRadius="6" ClipToBounds="True" Width="296" Height="148" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="Credit" FontSize="13" Foreground="#196E62" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Heading" FontSize="23" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Byline" Foreground="#506669" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Original" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Story" FontStyle="Italic" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Edition" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <Separator/>
+        <TextBlock Text="Artist statement only. No stock, sale or print authorization." TextWrapping="Wrap" Foreground="#506669"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

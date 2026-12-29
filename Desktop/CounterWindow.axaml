@@ -1,0 +1,150 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:PictureFrame" x:Class="PictureFrame.CounterWindow"
+        Title="PictureFrame Studio · Design a frame" Width="1080" Height="770"
+        MinWidth="880" MinHeight="620" WindowStartupLocation="CenterScreen"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" FontSize="15"
+        Foreground="#16383B" Background="#EEEDE7">
+  <Window.Styles>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="1.2"/><Setter Property="Foreground" Value="#42706A"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="MinHeight" Value="42"/>
+      <Setter Property="Background" Value="#FAFAF7"/><Setter Property="CornerRadius" Value="6"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="FontSize" Value="18"/><Setter Property="MinHeight" Value="42"/>
+      <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="66,*">
+    <Border Background="#14353C" Padding="26,0">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+        <Border BorderBrush="#EBC17E" BorderThickness="2" Width="28" Height="28" Padding="4">
+          <Border BorderBrush="#EBC17E" BorderThickness="1"/>
+        </Border>
+        <TextBlock Grid.Column="1" Text="PictureFrame Studio" Margin="14,0" FontWeight="SemiBold"
+                   FontSize="20" Foreground="White" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="2" Text="PRACTICE MODE   /   SAMPLE PRICES" Classes="caption"
+                   Foreground="#F4D49F" VerticalAlignment="Center"/>
+        <Button Grid.Column="3" Name="Browse" Content="Saved designs" Margin="18,0,0,0"
+                VerticalAlignment="Center" Background="#285259" Foreground="White"/>
+        <Button Grid.Column="4" Name="Jobs" Content="Jobs" Margin="8,0,0,0" VerticalAlignment="Center" Background="#285259" Foreground="White"/>
+      </Grid>
+    </Border>
+    <Grid Name="Editor" Grid.Row="1" ColumnDefinitions="358,*">
+      <Border Background="White">
+        <ScrollViewer>
+          <StackPanel Margin="26,22" Spacing="10">
+            <TextBlock Name="CustomerContext" IsVisible="False" Foreground="#196E62" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+            <TextBlock Text="Design a frame" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,10"/>
+            <TextBlock Classes="caption" Text="ARTWORK OPENING  ·  INCHES"/>
+            <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto" RowSpacing="5" ColumnSpacing="10">
+              <TextBlock Text="Width"/><TextBlock Grid.Column="2" Text="Height"/>
+              <TextBox Name="OpeningWidth" Grid.Row="1" AutomationProperties.Name="Opening width in inches" MaxLength="14"/>
+              <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="×" FontSize="22"/>
+              <TextBox Grid.Column="2" Grid.Row="1" Name="OpeningHeight" AutomationProperties.Name="Opening height in inches" MaxLength="14"/>
+            </Grid>
+            <TextBlock Text="Use decimals or fractions, like 16 ⅜ or 16 3/8." FontSize="13" Foreground="#52686B" TextWrapping="Wrap"/>
+            <Border Height="1" Background="#DDE6E3" Margin="0,7"/>
+            <TextBlock Classes="caption" Text="MOULDING"/>
+            <ComboBox Name="Profile" AutomationProperties.Name="Moulding"/>
+            <TextBlock Classes="caption" Text="MATTING" Margin="0,6,0,0"/>
+            <ComboBox Name="Package" AutomationProperties.Name="Mat package"/>
+            <TextBlock Classes="caption" Text="GLAZING" Margin="0,6,0,0"/>
+            <ComboBox Name="Glass" AutomationProperties.Name="Glazing"/>
+            <Expander Name="Extras" Header="Mounting, labor and extras" Margin="0,9,0,0"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Mounting"/>
+                <ComboBox Name="Mount" AutomationProperties.Name="Mounting"/>
+                <TextBlock Text="Labor hours"/>
+                <ComboBox Name="Hours" AutomationProperties.Name="Labor hours"/>
+                <CheckBox Name="Groove" Content="V-groove"/>
+                <CheckBox Name="Corners" Content="Brass corners"/>
+                <TextBlock Text="Extra mat openings"/>
+                <ComboBox Name="Openings" AutomationProperties.Name="Extra mat openings"/>
+                <TextBlock Text="Objects to mount (e.g. coins)"/>
+                <ComboBox Name="Objects" AutomationProperties.Name="Objects to mount"/>
+                <TextBlock Text="Object placement and extra openings need workshop review. They are priced only." TextWrapping="Wrap" FontSize="13"/>
+              </StackPanel>
+            </Expander>
+            <TextBlock Name="Included" TextWrapping="Wrap" FontSize="13" Foreground="#52686B"/>
+            <Button Name="Reset" Content="Start over" Background="Transparent" Foreground="#196E62" Padding="0,8"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto" Margin="24,22">
+        <TextBlock Name="Caption" Classes="caption" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+        <Viewbox Name="Preview" Grid.Row="1" Stretch="Uniform" Margin="0,6">
+          <Grid Name="Stage">
+            <local:FrameSurface Name="Surface"/>
+            <Border Name="Artwork" Margin="60" ClipToBounds="True"/>
+          </Grid>
+        </Viewbox>
+        <StackPanel Grid.Row="2" Spacing="5" Margin="0,0,0,20">
+          <TextBlock Name="Size" HorizontalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Name="Details" HorizontalAlignment="Center" TextAlignment="Center" FontSize="14"
+                     TextWrapping="Wrap" Foreground="#466365"/>
+        </StackPanel>
+        <Border Name="Groups" Grid.RowSpan="3" Background="White" CornerRadius="12" Margin="0,0,0,12" IsVisible="False">
+          <ScrollViewer>
+            <StackPanel Margin="20,16" Spacing="8">
+              <TextBlock Text="Work order" FontSize="24" FontWeight="SemiBold"/>
+              <TextBlock Name="OrderSize" Foreground="#416560" FontSize="14" TextWrapping="Wrap"/>
+              <StackPanel Name="OrderLines" Spacing="6"/>
+              <TextBlock Text="Practice only · Confirm measurements and special cuts before production." TextWrapping="Wrap" FontSize="13" Foreground="#52686B"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Row="3" Background="#14353C" CornerRadius="12" Padding="22,18">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center" Spacing="3">
+                <TextBlock Text="Framing estimate" Foreground="White" FontSize="20" FontWeight="SemiBold"/>
+                <TextBlock Text="Before tax · Artwork excluded" Foreground="#CFDFDC" FontSize="13" TextWrapping="Wrap"/>
+              </StackPanel>
+              <TextBlock Grid.Column="1" Name="Total" Foreground="#F4D49F" FontSize="32" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock Name="SaveNote" Foreground="#CFDFDC" TextWrapping="Wrap" FontSize="14" IsVisible="False"/>
+            <WrapPanel>
+              <Button Name="ShowGroups" Content="View work order" Foreground="White" Background="#285259"/>
+              <Button Name="SaveDesign" Content="Save design" Margin="10,0,0,0" Background="#F4D49F" Foreground="#14353C"/>
+              <Button Name="ReviewJob" IsVisible="False" Content="Review for job" Margin="10,0,0,0" Background="#D4EFE6" Foreground="#14353C"/>
+              <Button Name="ExportPdf" Content="Save PDF" Margin="10,0,0,0" Foreground="White" Background="#285259">
+                <Button.Flyout>
+                  <MenuFlyout>
+                    <MenuItem Header="Customer estimate" Click="ExportCustomer"/>
+                    <MenuItem Header="Workshop copy" Click="ExportWorkshop"/>
+                  </MenuFlyout>
+                </Button.Flyout>
+              </Button>
+            </WrapPanel>
+            <TextBlock Name="PdfStatus" IsVisible="False" Foreground="#CFDFDC" FontSize="13" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="1" Name="Library" IsVisible="False" Background="#F7F7F3" Padding="32,24">
+      <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" MaxWidth="920">
+        <TextBlock Text="Saved designs" FontSize="26" FontWeight="SemiBold"/>
+        <TextBlock Name="LibraryNote" Grid.Row="1" TextWrapping="Wrap" Foreground="#416560"/>
+        <ListBox Name="SavedList" Grid.Row="2" Background="White" AutomationProperties.Name="Saved designs for this artwork">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem">
+              <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+              <Setter Property="Padding" Value="16,12"/>
+            </Style>
+          </ListBox.Styles>
+        </ListBox>
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+          <TextBlock Name="OpenNote" TextWrapping="Wrap" VerticalAlignment="Center"/>
+          <Button Grid.Column="1" Name="CancelOpen" Content="Back to design"/>
+          <Button Grid.Column="2" Name="OpenDesign" Content="Open design" Background="#196E62" Foreground="White"/>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

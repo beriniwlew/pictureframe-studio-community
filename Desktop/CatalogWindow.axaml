@@ -1,0 +1,123 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:PictureFrame" x:Class="PictureFrame.CatalogWindow" Title="PictureFrame Studio · Artwork hub"
+        Width="1020" Height="786" MinWidth="920" MinHeight="570" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#18343C" Background="#F7F7F3">
+  <Window.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#506669"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="LetterSpacing" Value="1.1"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="Padding" Value="12,8"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#196E62"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="24,15">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="20">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Foreground="#F4D49F" Text="PICTUREFRAME STUDIO   /   FICTIONAL TRIAL"/>
+          <TextBlock FontSize="23" Foreground="White" FontWeight="SemiBold" x:Name="ModeTitle" Text="Artwork hub"/>
+        </StackPanel>
+        <ThemeVariantScope x:Name="Connection" Grid.Column="1" RequestedThemeVariant="Dark">
+          <CheckBox x:Name="Offline" Content="Simulate offline" Foreground="White" VerticalAlignment="Center"/>
+        </ThemeVariantScope>
+        <ComboBox Grid.Column="2" x:Name="Gallery" Background="White" Width="185" VerticalAlignment="Center"
+                  AutomationProperties.Name="Practice gallery"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1" x:Name="ArtistScroll" IsVisible="False">
+      <ContentControl x:Name="DeskHost" HorizontalContentAlignment="Stretch" Margin="24,18"/>
+    </ScrollViewer>
+    <ScrollViewer Grid.Row="1" x:Name="GalleryScroll">
+      <StackPanel Margin="24,18" Spacing="14">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14">
+          <ComboBox x:Name="Work" Width="315" AutomationProperties.Name="Artwork"/>
+          <TextBlock Grid.Column="1" x:Name="Snapshot" VerticalAlignment="Center" Foreground="#52686B"/>
+          <Button Grid.Column="2" Classes="primary" x:Name="AsArtist" Content="Try artist view"/>
+        </Grid>
+        <Grid ColumnDefinitions="1.15*,1*" x:Name="NewRecord" IsVisible="False" ColumnSpacing="14">
+          <local:ArtistCard x:Name="Discovered"/>
+          <StackPanel Grid.Column="1" Spacing="12" Margin="14">
+            <TextBlock Classes="label" x:Name="Audience"/>
+            <TextBlock Text="No copies recorded" FontWeight="SemiBold" FontSize="21"/>
+            <TextBlock Text="Discovering an artwork leaves inventory unchanged." TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+        <Grid x:Name="Existing" ColumnDefinitions="1.15*,1*" ColumnSpacing="14">
+          <Border Background="White" CornerRadius="9" Padding="16">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="label" x:Name="Source"/>
+              <Grid ColumnDefinitions="188,*" ColumnSpacing="15">
+                <Border x:Name="Art" Height="94" CornerRadius="5" ClipToBounds="True"/>
+                <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                  <TextBlock x:Name="TitleText" FontSize="21" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="Artist" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="Rights" Foreground="#176257" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock x:Name="Description" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Background="#E1EEE9" CornerRadius="9" Padding="16">
+            <StackPanel Spacing="9">
+              <TextBlock Classes="label" x:Name="PrivateLabel"/>
+              <TextBlock x:Name="Inscription" FontSize="21" FontWeight="SemiBold"/>
+              <TextBlock x:Name="Observation" TextWrapping="Wrap"/>
+              <TextBlock x:Name="Local" TextWrapping="Wrap"/>
+              <TextBlock x:Name="Sale" Foreground="#405C5D" TextWrapping="Wrap"/>
+              <TextBlock x:Name="Listing" TextWrapping="Wrap" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <StackPanel x:Name="Exercise" Spacing="12">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+            <TextBlock x:Name="Step" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="18"/>
+            <Button Grid.Column="1" x:Name="Unlink" Content="Unlink"/>
+            <Button Grid.Column="2" x:Name="Issue" Classes="primary" Content="Simulate artist update"/>
+          </Grid>
+          <Grid x:Name="Candidates" ColumnDefinitions="*,*" ColumnSpacing="14">
+            <Border Background="White" Padding="16" CornerRadius="8">
+              <StackPanel Spacing="10">
+                <TextBlock x:Name="Paper" TextWrapping="Wrap"/>
+                <Button x:Name="LinkPaper" Classes="primary" Content="Link cotton paper edition"/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="8">
+              <StackPanel Spacing="10">
+                <TextBlock x:Name="Canvas" TextWrapping="Wrap"/>
+                <Button x:Name="LinkCanvas" Classes="primary" Content="Link canvas edition"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+          <Border x:Name="Changes" Background="White" Padding="16,12" CornerRadius="8">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="label" Text="ARTIST UPDATE   /   V1 → V2     ·     MIRA VALE     ·     DEC 27, 2026"/>
+              <StackPanel x:Name="Rows" Spacing="8"/>
+            </StackPanel>
+          </Border>
+          <Border Background="#FCE8BC" CornerRadius="6" Padding="14,10">
+            <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="#593B12"/>
+          </Border>
+          <Expander Header="Gallery review history" x:Name="Log" HorizontalAlignment="Stretch">
+            <TextBlock x:Name="Events" TextWrapping="Wrap"/>
+          </Expander>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="24,12">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+        <TextBlock Text="Local trial. Nothing is sent. Closing clears the trial." TextWrapping="Wrap" Foreground="#506669" VerticalAlignment="Center"/>
+        <Button Grid.Column="1" x:Name="Withdraw" IsVisible="False" Content="Withdraw from both"/>
+        <Button Grid.Column="2" x:Name="Erase" IsVisible="False" Content="Reset artist trial"/>
+        <Button Grid.Column="3" x:Name="Back" Content="Back to inventory"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

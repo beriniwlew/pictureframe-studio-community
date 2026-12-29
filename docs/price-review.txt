@@ -1,0 +1,39 @@
+PictureFrame Studio 0.30  /  Review a supplier CSV
+
+Close v0.29. Open Material Costs.sh and choose Review CSV.
+This version shares the v0.29 practice catalog. Cancel to leave it unchanged.
+Use only the supplied fictional examples or a fictional copy you make yourself.
+The format is a Studio exercise. It is not a vendor export specification.
+
+1. The first sample is deliberately wrong. W-100 lacks a length cost and
+   G-20 is the wrong size. K-11 also changes, but the entire save is blocked.
+2. Choose Load sample. Compare with this fictional invoice from Fox Mill
+   effective February 1, 2027.
+
+   W-100   Walnut, 2-inch face          10 ft at $4.50       $45.00
+   G-20    UV glass, 32 x 40            1 sheet at $60      $60.00
+   K-11    Hanging kit                  2 kits at $3.50      $7.00
+   Materials subtotal                                      $112.00
+
+   For W-100 the sample also shows $7.50 for chop, $220 for a box and
+   $18 retail. None applies to buying this length by the foot. Studio
+   takes $4.50 only from LengthCost. Check USD and the unit for each row.
+3. Choose Cancel to stop. To practice saving, tick the confirmation box
+   and choose Save changed costs. In a fresh catalog only W-100 and G-20
+   change. The window moves to the effective date. Compare the day before.
+   Existing saved comparisons stay fixed.
+4. To try your own fictional change, copy price-sample.csv, edit the copy
+   and choose Open practice CSV. Use one supplier and one date later than
+   any changes for those products. Once applied, reloading the same file
+   should be blocked. The single-item cost screen allows dated corrections.
+
+Format
+- Keep all 13 headings. Reordering whole columns is fine. UTF-8, comma
+  separated, no formulas. Limit 64 KiB and 100 products per file.
+- Match supplier name, code, material type and size. WidthIn is the face
+  width for moulding. Leave unused dimensions empty. Use decimal inches.
+- Effective uses YYYY-MM-DD. Currency is USD. Use ft and LengthCost for
+  length moulding, sheet or kit and UnitCost for the rest.
+- Missing products keep their costs and availability. Add unknown products
+  separately. A measurement mismatch requires review, never substitution.
+- No live vendor access, image downloads, retail changes or machine control.

@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:PictureFrame" x:Class="PictureFrame.ArtistDesk">
+  <UserControl.Styles>
+    <Style Selector="CheckBox"><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  </UserControl.Styles>
+  <Grid ColumnDefinitions="1.22*,1*" ColumnSpacing="20">
+    <StackPanel Spacing="8">
+      <TextBlock Classes="label" Text="PRIVATE DRAFT   /   MIRA VALE"/>
+      <TextBlock Text="Use fictional details. Check each fact to confirm it for both galleries." TextWrapping="Wrap"/>
+      <CheckBox x:Name="ConfirmTitle" Content="Confirm title"/>
+      <TextBox x:Name="WorkTitle" MaxLength="80" AutomationProperties.Name="Painting title"/>
+      <CheckBox x:Name="ConfirmOriginal" Content="Confirm original painting details"/>
+      <TextBox x:Name="Original" MaxLength="120" AutomationProperties.Name="Year, medium and dimensions"/>
+      <CheckBox x:Name="ConfirmStory" Content="Confirm story"/>
+      <TextBox x:Name="Story" MaxLength="350" MinHeight="62" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="Painting story"/>
+      <CheckBox x:Name="ConfirmEdition" Content="Confirm a print edition"/>
+      <Grid ColumnDefinitions="1.3*,1*,75,66" RowDefinitions="Auto,Auto" ColumnSpacing="7" RowSpacing="5">
+        <TextBlock Text="Material"/><TextBlock Grid.Column="1" Text="Sheet size"/>
+        <TextBlock Grid.Column="2" Text="Run"/><TextBlock Grid.Column="3" Text="Proofs"/>
+        <TextBox Grid.Row="1" x:Name="Material" MaxLength="40" AutomationProperties.Name="Print material"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="Sheet" MaxLength="35" AutomationProperties.Name="Sheet size with units"/>
+        <TextBox Grid.Row="1" Grid.Column="2" x:Name="Run" MaxLength="6" AutomationProperties.Name="Numbered run"/>
+        <TextBox Grid.Row="1" Grid.Column="3" x:Name="Proofs" MaxLength="5" AutomationProperties.Name="Proof count"/>
+      </Grid>
+      <Grid ColumnDefinitions="94,*" ColumnSpacing="12" Margin="0,8,0,0">
+        <Border x:Name="Sample" ClipToBounds="True" CornerRadius="5" Height="47"/>
+        <StackPanel Grid.Column="1" Spacing="5">
+          <TextBlock Text="Sample illustration only" FontWeight="SemiBold"/>
+          <ComboBox x:Name="Rights" HorizontalAlignment="Stretch" AutomationProperties.Name="Sample image use"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+    <StackPanel Grid.Column="1" Spacing="10">
+      <TextBlock Classes="label" Text="GALLERY PREVIEW   /   PROPOSED"/>
+      <local:ArtistCard x:Name="Preview"/>
+      <Border Background="#E1EEE9" CornerRadius="7" Padding="14">
+        <StackPanel Spacing="10">
+          <TextBlock x:Name="Message" TextWrapping="Wrap"/>
+          <Button x:Name="Release" Classes="primary" Content="Show in both practice galleries"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </Grid>
+</UserControl>

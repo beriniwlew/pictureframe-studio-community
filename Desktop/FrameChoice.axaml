@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:PictureFrame"
+             x:Class="PictureFrame.FrameChoice">
+  <UserControl.Styles>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="White"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="#425E60"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+  </UserControl.Styles>
+  <Border Background="#E9E8E1" CornerRadius="7" Padding="10" VerticalAlignment="Top">
+    <StackPanel Spacing="6">
+      <TextBlock x:Name="Side" FontSize="12" FontWeight="SemiBold" Foreground="#425E60"/>
+      <ComboBox x:Name="StylesList"/>
+      <Viewbox Stretch="Uniform">
+        <Grid x:Name="Stage">
+          <Image x:Name="Surround" Stretch="Fill"/>
+          <local:FrameSurface x:Name="Custom" IsVisible="False"/>
+          <Border x:Name="Art" Margin="60"/>
+        </Grid>
+      </Viewbox>
+      <TextBlock x:Name="Measurements" FontSize="13" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+      <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+        <ToggleButton x:Name="Design" Content="Customize" HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center" CornerRadius="5"/>
+        <Button Grid.Column="1" Content="Reset" x:Name="Reset" Margin="6,0,0,0" IsVisible="False"/>
+      </Grid>
+      <StackPanel x:Name="Editor" IsVisible="False" Spacing="6" Margin="0,4,0,0">
+        <Grid ColumnDefinitions="*,100" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+          <TextBlock Classes="label" Text="Moulding"/>
+          <TextBlock Classes="label" Grid.Column="1" Text="Rail width"/>
+          <ComboBox Grid.Row="1" x:Name="Moulding" AutomationProperties.Name="Moulding"/>
+          <ComboBox Grid.Row="1" Grid.Column="1" x:Name="Rail" AutomationProperties.Name="Rail width"/>
+          <TextBlock Grid.Row="2" Classes="label" Text="Mat layers"/>
+          <TextBlock Grid.Row="2" Grid.Column="1" Classes="label" Text="Mat width"/>
+          <ComboBox Grid.Row="3" x:Name="Layers" AutomationProperties.Name="Mat layers"/>
+          <ComboBox Grid.Row="3" Grid.Column="1" x:Name="MatWidth" AutomationProperties.Name="Total mat width"/>
+        </Grid>
+        <StackPanel x:Name="Colors" Spacing="5"/>
+      </StackPanel>
+      <TextBlock x:Name="MaterialSummary" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="#196E62"/>
+      <TextBlock x:Name="Totals" TextWrapping="Wrap" FontWeight="SemiBold"/>
+      <TextBlock x:Name="Profit" TextWrapping="Wrap" FontSize="13" Foreground="#425E60"/>
+      <Expander Header="Estimate in USD" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <StackPanel Spacing="8">
+          <TextBlock Name="Breakdown" TextWrapping="Wrap" FontSize="13"/>
+        <Grid ColumnDefinitions="*,104" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+          <TextBlock Grid.Row="0" Classes="label" Text="Print cost" TextWrapping="Wrap"/>
+          <TextBox Grid.Row="0" Grid.Column="1" x:Name="PrintCost" AutomationProperties.Name="Print cost in USD" MaxLength="12" Watermark="—"/>
+          <TextBlock Grid.Row="1" Classes="label" Text="Frame and materials" TextWrapping="Wrap"/>
+          <TextBox Grid.Row="1" Grid.Column="1" x:Name="Materials" AutomationProperties.Name="Frame and materials in USD" MaxLength="12" Watermark="—"/>
+          <TextBlock Grid.Row="2" Classes="label" Text="Labor and other costs" TextWrapping="Wrap"/>
+          <TextBox Grid.Row="2" Grid.Column="1" x:Name="Labor" AutomationProperties.Name="Labor and other costs in USD" MaxLength="12" Watermark="—"/>
+          <TextBlock Grid.Row="3" Classes="label" Text="Unframed selling price" TextWrapping="Wrap"/>
+          <TextBox Grid.Row="3" Grid.Column="1" x:Name="EditionPrice" AutomationProperties.Name="Unframed selling price in USD" MaxLength="12" Watermark="—"/>
+          <TextBlock Grid.Row="4" Classes="label" Text="Framing charge" TextWrapping="Wrap"/>
+          <TextBox Grid.Row="4" Grid.Column="1" x:Name="Charge" AutomationProperties.Name="Framing charge in USD" MaxLength="12" Watermark="—"/>
+          <Button Grid.Row="5" Grid.ColumnSpan="2" Name="Reviewed" Content="I checked the amounts" IsVisible="False"/>
+        </Grid>
+        </StackPanel>
+      </Expander>
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.PerformanceWindow" Title="PictureFrame Studio · Artist performance"
+        Width="1100" Height="790" MinWidth="920" MinHeight="600" WindowStartupLocation="CenterScreen"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Background="#F4F4EF" Foreground="#14353C">
+  <Window.Styles>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Padding" Value="18,15"/>
+      <Setter Property="CornerRadius" Value="9"/>
+    </Style>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="66,*">
+    <Border Background="#14353C" Padding="26,0">
+      <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
+        <TextBlock Text="Artist performance" FontSize="24" FontWeight="SemiBold" Foreground="White"/>
+        <TextBlock Grid.Column="1" Text="FICTIONAL DATA   /   OFFLINE" LetterSpacing="1.4" FontSize="12"
+                   Foreground="#F4D49F" VerticalAlignment="Center"/>
+        <Button Grid.Column="2" Name="Campaigns" Margin="20,0,0,0" Content="Campaign links" Background="#285259" Foreground="White"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="24,18" Spacing="14">
+        <Grid ColumnDefinitions="*,165,165,180" ColumnSpacing="12">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="Dates" Classes="heading"/>
+            <TextBlock Name="Comparison" Foreground="#51676B"/>
+          </StackPanel>
+          <ComboBox Grid.Column="1" Name="Artists" AutomationProperties.Name="Artist"/>
+          <ComboBox Grid.Column="2" Name="Period" AutomationProperties.Name="Period"/>
+          <ComboBox Grid.Column="3" Name="Sources" AutomationProperties.Name="Source"/>
+        </Grid>
+        <Grid Name="Metrics" ColumnDefinitions="*,*,*,*,*" ColumnSpacing="10"/>
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="heading" Text="Daily sessions"/>
+              <TextBlock Grid.Column="1" Name="Peak" Foreground="#196E62"/>
+            </Grid>
+            <Grid Name="Chart"/>
+          </StackPanel>
+        </Border>
+        <Grid ColumnDefinitions="3*,2*" ColumnSpacing="12">
+          <Border Classes="card">
+            <StackPanel Spacing="9">
+              <TextBlock Classes="heading" Text="Sources and links"/>
+              <StackPanel Name="Breakdown" Spacing="9"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="heading" Text="Print sales"/>
+              <StackPanel Name="Prints" Spacing="12"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <TextBlock Text="A tag identifies a link. Anyone can reshare it. Untagged traffic cannot establish which post brought someone here."
+                   Foreground="#425C60" TextWrapping="Wrap"/>
+        <TextBlock Text="Sessions can include repeat visits. Order rate = paid orders ÷ sessions. Sales exclude tax and shipping."
+                   Foreground="#425C60" TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

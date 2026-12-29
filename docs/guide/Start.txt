@@ -1,0 +1,15 @@
+PICTUREFRAME STUDIO 0.27  /  GUIDED PRACTICE
+
+Extract the folder on Linux x64 and run Start Walkthrough.sh.
+Use Walkthrough.pdf for a short exercise. If you want an assistant, give
+it just Guide/Walkthrough.md and Guide/Feedback.md with this message.
+
+Please read the guide, say its check phrase and wait for “ready”.
+Help me describe one fictional frame. Ask one short question at a time.
+Read it back. Once I agree, give me one setup line for Preview.
+I decide what to save. Pause after one design. On “wrap up” draft feedback
+here for correction. On “stop” end. Do not operate the computer, open
+other files, save or share anything.
+
+Expect “Walnut sky”. Spoken updates are enough. See Guide/Setup.md for
+the optional checkpoint and its limitations.

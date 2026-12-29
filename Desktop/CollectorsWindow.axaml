@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PictureFrame.CollectorsWindow" Title="PictureFrame Studio · Collectors"
+        Width="950" Height="702" MinWidth="825" MinHeight="530" WindowStartupLocation="CenterOwner"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter" Foreground="#14353C" Background="#F4F4EF">
+  <Window.Styles>
+    <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="Border.card"><Setter Property="Background" Value="White"/><Setter Property="Padding" Value="18,16"/><Setter Property="CornerRadius" Value="8"/></Style>
+    <Style Selector="TextBlock.heading"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.note"><Setter Property="Foreground" Value="#52686B"/><Setter Property="FontSize" Value="13"/></Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+    <Style Selector="Button"><Setter Property="CornerRadius" Value="5"/><Setter Property="Padding" Value="13,9"/></Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="#236B61"/><Setter Property="Foreground" Value="White"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#14353C" Padding="22,16">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+        <StackPanel Spacing="4">
+          <TextBlock Text="SALES COUNTER   /   FICTIONAL PROFILES" LetterSpacing="1" Foreground="#F4D49F" FontSize="12"/>
+          <TextBlock Text="Collectors" FontWeight="SemiBold" FontSize="23" Foreground="White"/>
+        </StackPanel>
+        <Button Grid.Column="1" x:Name="RefreshBook" Content="Refresh" Background="#31565A" Foreground="White"/>
+        <Button Grid.Column="2" x:Name="Done" Content="Close" Background="#31565A" Foreground="White"/>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="20,16" Spacing="14" x:Name="Workspace">
+        <Grid ColumnDefinitions="*,1.1*" ColumnSpacing="14">
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="heading" Text="Collector profile"/>
+              <ComboBox x:Name="Person" AutomationProperties.Name="Collector alias"/>
+              <TextBlock Text="Artists of interest" FontWeight="SemiBold" Margin="0,4,0,0"/>
+              <StackPanel x:Name="Artists" Spacing="1"/>
+              <TextBlock Text="Requested prints" FontWeight="SemiBold"/>
+              <StackPanel x:Name="Requests" Spacing="5"/>
+            </StackPanel>
+          </Border>
+          <Border Classes="card" Grid.Column="1" Background="#E0EDE9">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="heading" Text="Invented Sky   ·   Eden Lake"/>
+              <Grid ColumnDefinitions="134,*" ColumnSpacing="10">
+                <ComboBox x:Name="Mark" AutomationProperties.Name="Number or proof" MaxDropDownHeight="260"/>
+                <Button Grid.Column="1" x:Name="Request" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+              </Grid>
+              <TextBlock x:Name="Status" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="Waiting"/>
+              <TextBlock Classes="note" Text="A request records interest only. Check this exact copy before placing a hold."/>
+              <Button x:Name="Hold" Classes="primary"/>
+              <Button x:Name="OpenCopy" Content="Open copy"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock x:Name="ActivityTitle" Classes="heading"/>
+            <StackPanel x:Name="Activity" Spacing="9"/>
+            <TextBlock Classes="note" Text="Only purchases linked to a collector appear here. A past purchase cannot confirm current ownership."/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" Padding="22,16">
+      <TextBlock x:Name="Message" AutomationProperties.LiveSetting="Polite"/>
+    </Border>
+  </Grid>
+</Window>

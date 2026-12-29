@@ -1,0 +1,46 @@
+PictureFrame Studio 0.29   /   Supplier changes
+
+Run Material Costs.sh from the extracted Linux x64 folder. Use fictional data.
+On first open, this version copies the previous practice database if present.
+Close v0.28 first. The two versions then keep separate histories.
+
+Try a product in one frame
+
+1. Open Supplier changes and choose Add a product. Choose today.
+2. Use Alder Paper, MB-3, Midnight blue, Suede, $48 per 32 × 40 sheet.
+   Type 48 in the cost box. Review changes, then Confirm and save.
+3. Select MB-3 and choose Use in comparison. Look for MB-3 in the suede
+   column. The original 20 × 14 opening with 10% waste and area allocation
+   gives $19.50 for the new mat. Other costs depend on your saved rates.
+4. Save comparison. A saved copy keeps the original amounts.
+
+Try a supplier update
+
+5. Open Supplier changes, choose Update a price list and Load sample rows.
+   This fills in two fictional Alder Paper codes. Choose a date later than
+   any costs already recorded for those products. Review the old and new
+   costs. Edit one number and check that you must review again before saving.
+6. Paste rows without headings, separated by tabs or commas. Example for
+   the new product on a later date
+
+   MB-3,sheet,USD,52.00
+
+   Units are sheet, ft or kit. Use USD, a decimal point and up to two cents
+   digits. Each list covers one supplier. A bad row blocks the whole list.
+   Missing codes remain unchanged. No files or supplier websites are read.
+7. Confirm only if the changes look right. Move View costs on to that date
+   to see the results. For a correction, record a new individual cost on the
+   original effective date. The original entry stays visible in history.
+
+Try discontinuing an item
+
+8. Select MB-3 and choose Use in comparison. Open Supplier changes and
+   choose Discontinue or restore. Pick a day after the last status entry.
+   Review and confirm. Move View costs on to that day. The comparison
+   stops until you explicitly pick another suede board. Check the old copy
+   in Saved comparisons. Restore uses the same steps with a later date.
+
+This is a materials exercise only. It cannot change quotes, jobs or store
+prices. Product specifications are fixed once created. Use a new code for
+a different specification. Moulding faces must be 1 to under 3 inches for
+the sample layout. Choose sheet sizes in whole inches from 1 to 200.

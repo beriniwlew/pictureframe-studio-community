@@ -1,0 +1,4 @@
+Supplier,Effective,Code,Kind,WidthIn,HeightIn,Unit,Currency,UnitCost,LengthCost,ChopCost,BoxCost,Retail
+Fox Mill,2027-02-01,W-100,Moulding,2,,ft,USD,,4.50,7.50,220,18
+Fox Mill,2027-02-01,G-20,Glazing,32,40,sheet,USD,60,,,,140
+Fox Mill,2027-02-01,K-11,Hardware,,,kit,USD,3.50,,,,9

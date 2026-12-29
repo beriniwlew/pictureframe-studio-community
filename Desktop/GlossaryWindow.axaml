@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="PictureFrame.GlossaryWindow" Title="Studio glossary" Width="740" Height="650" MinWidth="470" MinHeight="350"
+    WindowStartupLocation="CenterOwner" Background="#F4F5F1" Foreground="#14373C" FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter">
+  <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="24">
+    <Grid ColumnDefinitions="*,Auto">
+      <TextBlock Text="Studio glossary" FontSize="25" FontWeight="SemiBold"/>
+      <Button Grid.Column="1" x:Name="Done" Content="Close   Esc" Background="#17695F" Foreground="White"/>
+    </Grid>
+    <TextBox Grid.Row="1" x:Name="Query" Margin="0,17,0,8" Padding="10" Watermark="Look up a term or phrase, such as hold, AP or margin" AutomationProperties.Name="Search terms and definitions"/>
+    <TextBlock Grid.Row="2" x:Name="Count" Foreground="#516867" Margin="0,0,0,10"/>
+    <ScrollViewer Grid.Row="3" x:Name="Results">
+      <StackPanel x:Name="Definitions" Spacing="8" Margin="0,0,12,0"/>
+    </ScrollViewer>
+  </Grid>
+</Window>
