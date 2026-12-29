@@ -74,9 +74,12 @@ def bundle_mac(root):
         CFBundleIdentifier="io.github.beriniwlew.pictureframe-studio",
         CFBundlePackageType="APPL", CFBundleVersion=version,
         CFBundleShortVersionString=version, NSHighResolutionCapable=True)))
+    # Preserve upstream signatures. Only unsigned libraries need a local seal.
     for library in binaries.glob("*.dylib"):
-        run("codesign", "--force", "--sign", "-", library)
-    run("codesign", "--force", "--sign", "-", bundle)
+        if subprocess.run(["codesign", "--display", library], stderr=subprocess.DEVNULL).returncode:
+            run("codesign", "--timestamp=none", "--sign", "-", library)
+        run("codesign", "--verify", "--strict", library)
+    run("codesign", "--force", "--timestamp=none", "--sign", "-", bundle)
     run("codesign", "--verify", "--deep", "--strict", bundle)
 
 
@@ -97,6 +100,11 @@ def verify(root, rid):
         exe = folder / (name + ".exe" if rid == "win-x64" else name)
         if not exe.is_file() or (rid != "win-x64" and not exe.stat().st_mode & 0o111):
             raise RuntimeError(f"Missing executable: {exe}")
+    suffix = {"win": ".dll", "osx": ".dylib", "linux": ".so"}[rid.split("-")[0]]
+    sqlite = "e_sqlite3" if rid == "win-x64" else "libe_sqlite3"
+    for library in ("libSkiaSharp", "libHarfBuzzSharp", sqlite):
+        if not (app / (library + suffix)).stat().st_size:
+            raise RuntimeError(f"Empty native library: {library}")
     for name in ("LICENSE", "NOTICE", "Walkthrough.pdf", "Start Here.txt", "Guide/Current-step.txt",
                  "licenses/dotnet/THIRD-PARTY-NOTICES.TXT"):
         if not (root / name).stat().st_size:
