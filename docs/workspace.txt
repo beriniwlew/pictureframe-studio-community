@@ -1,7 +1,11 @@
 PICTUREFRAME STUDIO 0.38  /  START HERE
 
-On Linux x64, close older practice versions and run PictureFrame Studio.sh.
-Keep the app folder beside the launcher. Use fictional examples only.
+Extract the entire folder and close older practice versions.
+Linux x64 — run PictureFrame Studio.sh.
+Windows x64 — open app/PictureFrame.Studio.exe.
+Mac — open PictureFrame Studio.app for your processor.
+Keep everything together, including Guide. Use fictional examples only.
+If the system blocks the preview, stop and ask for a signed build.
 This workspace reuses saved practice records on this computer. It does
 not send messages, charge customers or change a store.
 

@@ -7,6 +7,15 @@ using Xunit;
 
 public partial class JobTests
 {
+    [Fact]
+    public void PackagedGuideStaysOutsideTheApplication()
+    {
+        var expected = Path.Combine(dir.FullName, "Guide");
+        Assert.Equal(expected, GuideWindow.GuideDirectory(Path.Combine(dir.FullName, "app")));
+        Assert.Equal(expected, GuideWindow.GuideDirectory(
+            Path.Combine(dir.FullName, "PictureFrame Studio.app", "Contents", "MacOS")));
+    }
+
     [AvaloniaFact]
     public void GuidedDesignRequiresOptInAndResetsOnClose()
     {

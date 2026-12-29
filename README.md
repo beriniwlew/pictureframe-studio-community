@@ -7,11 +7,13 @@ data only. Local storage is unencrypted.
 
 [Build and contribute](CONTRIBUTING.md) · [Open-source direction and service model](docs/open-source.md) · [License](LICENSE)
 
+[Desktop previews and release checklist](docs/releases.md) · Linux, Windows and Mac
+
 [Tenant access and administration design](docs/tenant-access.md)
 
 ## Customer directory · v0.38
 
-Run **PictureFrame Studio.sh** and press **Ctrl+4**. Compare Aspen D01 and
+Open Studio and press **Ctrl+4**. Compare Aspen D01 and
 D04. Start a new estimate from a profile to carry its reference into job
 review. The selection remains optional. Only acceptance links a job.
 [Try the directory](docs/workspace.txt) · [Glossary](docs/glossary.txt)

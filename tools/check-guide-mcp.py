@@ -12,8 +12,8 @@ with tempfile.TemporaryDirectory() as scratch:
     shutil.copytree(package / 'mcp', root / 'mcp')
     (root / 'Guide').mkdir()
     step = root / 'Guide' / 'Current-step.txt'
-    proc = subprocess.Popen([root / 'mcp' / 'GuideMcp'], stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, text=True)
+    proc = subprocess.Popen([root / 'mcp' / ('GuideMcp.exe' if sys.platform == 'win32' else 'GuideMcp')], stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, text=True, encoding="utf-8")
 
     def request(method, params, number=None):
         msg = dict(jsonrpc='2.0', method=method, params=params)
