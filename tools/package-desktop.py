@@ -56,10 +56,20 @@ def prepare(root, source, rid):
         shutil.copytree(ROOT / name, source / name, ignore=shutil.ignore_patterns("bin", "obj"))
     for name in ("Directory.Build.props", "docs/glossary.txt", "docs/price-sample.csv", "docs/price-mismatch.csv"):
         shutil.copyfile(ROOT / name, source / name)
+    # A resident build process can hold the scratch directory open on Windows.
     for project, folder in (("Desktop", "app"), ("GuideMcp", "mcp")):
-        run("dotnet", "publish", project, "-c", "Release", "-r", rid, "--self-contained",
+        run("dotnet", "publish", project, "--disable-build-servers", "-p:UsedAvaloniaProducts=",
+            "-c", "Release", "-r", rid, "--self-contained",
             "true", "-p:DebugType=None", "-p:DebugSymbols=false", "-o", root / folder, cwd=source)
     run(sys.executable, TOOLS / "collect-notices.py", root, rid)
+    if rid.startswith("osx"):
+        # Keep managed assemblies inside the executable. macOS treats loose
+        # DLLs under Contents/MacOS as separate unsigned executable code.
+        run("dotnet", "publish", "Desktop", "--disable-build-servers", "-c", "Release",
+            "-r", rid, "--self-contained", "true", "-p:PublishSingleFile=true",
+            "-p:DebugType=None", "-p:DebugSymbols=false", "-o", root / "single", cwd=source)
+        (root / "app").rename(source / "unbundled")
+        (root / "single").rename(root / "app")
 
 
 def bundle_mac(root):
@@ -75,7 +85,7 @@ def bundle_mac(root):
         CFBundlePackageType="APPL", CFBundleVersion=version,
         CFBundleShortVersionString=version, NSHighResolutionCapable=True)))
     # Preserve upstream signatures. Only unsigned libraries need a local seal.
-    for library in binaries.glob("*.dylib"):
+    for library in [*binaries.glob("*.dylib"), *binaries.glob("createdump")]:
         if subprocess.run(["codesign", "--display", library], stderr=subprocess.DEVNULL).returncode:
             run("codesign", "--timestamp=none", "--sign", "-", library)
         run("codesign", "--verify", "--strict", library)
@@ -94,6 +104,10 @@ def launchers(root):
 def verify(root, rid):
     app = root / ("PictureFrame Studio.app/Contents/MacOS" if rid.startswith("osx") else "app")
     for folder, name in ((app, "PictureFrame.Studio"), (root / "mcp", "GuideMcp")):
+        if name == "PictureFrame.Studio" and rid.startswith("osx"):
+            arch = "arm64" if rid.endswith("arm64") else "x86_64"
+            run("lipo", folder / name, "-verify_arch", arch)
+            continue
         manifest = json.loads((folder / (name + ".deps.json")).read_bytes())
         if not manifest["runtimeTarget"]["name"].endswith("/" + rid):
             raise RuntimeError("Unexpected target for " + name)
