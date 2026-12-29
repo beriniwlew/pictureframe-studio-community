@@ -1,12 +1,12 @@
-PictureFrame Studio v0.26
+PictureFrame Studio
 One practice job from design to pickup
 
-Use only the v0.26 folder. All names, payments and handoffs are fictional.
+Use the same build in each window. All names, payments and handoffs are fictional.
 There is no undo for a completed practice job. Start with a fresh design.
 If you have a prepared job and remember its claim reference, skip to step 3.
 
 1. Accept a design
-   Open Design a Frame.sh. Keep the sample design, choose Save design,
+   Choose New estimate on Today. Keep the sample design, choose Save design,
    then Review for job. Use River, Harbor watercolor, claim BLUE-14,
    a future promise date and a $100 deposit (or less than the total).
    Approve the design and choose Accept as job.

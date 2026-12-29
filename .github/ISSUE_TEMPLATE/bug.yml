@@ -1,0 +1,29 @@
+name: Report a bug
+description: Show how to reproduce unexpected behavior with invented data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Use only invented examples. Leave out real orders, images, names, credentials and private files.
+        [Send security concerns privately](https://github.com/beriniwlew/pictureframe-studio-community/security/advisories/new).
+  - type: textarea
+    attributes:
+      label: Which version, operating system and display scale did you use?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What steps reproduce the problem?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Privacy
+      options:
+        - label: I have kept real records and private information out of this report.
+          required: true

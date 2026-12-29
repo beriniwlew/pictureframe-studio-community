@@ -21,10 +21,10 @@
     </Border>
     <ScrollViewer Grid.Row="1">
       <StackPanel Margin="20,16" Spacing="12">
-        <Expander Name="ImportPanel" Header="Paste an anonymized case" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <Expander Name="ImportPanel" Header="Paste a fictional case" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
           <StackPanel Spacing="6">
             <TextBlock Classes="note" Text="Use decimal inches. Line 1 — art width and height, three cumulative borders (0 for unused trailing layers), glazing width and height, outside width and height, recorded feet. Line 2 — eleven charges in screen order, subtotal, tax and total. Optional line 3 — product codes and glazing. No customer or order identifiers."/>
-            <TextBox Name="Paste" AcceptsReturn="True" Height="86" TextWrapping="Wrap" AutomationProperties.Name="Anonymous case"/>
+            <TextBox Name="Paste" AcceptsReturn="True" Height="86" TextWrapping="Wrap" AutomationProperties.Name="Fictional case"/>
             <Button Name="Import" Content="Replace inputs and clear trial rates"/>
             <TextBlock Name="ImportError" TextWrapping="Wrap" Foreground="#903D29"/>
           </StackPanel>

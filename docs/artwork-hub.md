@@ -105,7 +105,7 @@ A fictional trial can expose confusing matches and unsafe updates. It cannot tel
 
 ## v0.9 findings · Dec 27, 2026
 
-The [local walkthrough](../README.md#explore-the-artwork-hub--v09) uses a separate [trial model](../Core/CatalogTrial.cs). Claude highlighted matching errors, disputed totals and internal images. The exercise requires a manual choice between two distinct materials. Matching material alone would be insufficient for similar editions. Unlinking retains the review history and clears field choices. Only Study A has fictional listing rights. The preview is text and withholds images offline. Accepting the replacement changes the colors of the same drawing.
+The [local walkthrough](../WALKTHROUGHS.md#explore-the-artwork-hub--v09) uses a separate [trial model](../Core/CatalogTrial.cs). Claude highlighted matching errors, disputed totals and internal images. The exercise requires a manual choice between two distinct materials. Matching material alone would be insufficient for similar editions. Unlinking retains the review history and clears field choices. Only Study A has fictional listing rights. The preview is text and withholds images offline. Accepting the replacement changes the colors of the same drawing.
 
 Local tests exercised identical labels, independent decisions, an unchanged physical record, offline restrictions and switching between the two gallery views. This proves behavior within one session. Anyone running the exercise can switch galleries. There is no authentication, durable storage, actual artist submission, network, export or publication. The example uses one scripted update and a fixed disputed total. Rights withdrawal and later revisions remain untested.
 
@@ -113,7 +113,7 @@ Next, try an artist drafting and confirming selected facts. Check whether galler
 
 ## Artist trial · v0.10 · Dec 27, 2026
 
-Claude recommended starting with a private example beside a live preview. The [artist exercise](../README.md#try-the-artist-workspace--v010) supports one fictional artist, one draft, one optional edition and one built-in illustration. The artist confirms the title, original details, story and edition separately. An edit clears the corresponding check. Image use is a separate choice. Only the proposed card goes into the practice catalog. Switching galleries never adds inventory.
+Claude recommended starting with a private example beside a live preview. The [artist exercise](../WALKTHROUGHS.md#try-the-artist-workspace--v010) supports one fictional artist, one draft, one optional edition and one built-in illustration. The artist confirms the title, original details, story and edition separately. An edit clears the corresponding check. Image use is a separate choice. Only the proposed card goes into the practice catalog. Switching galleries never adds inventory.
 
 The replacement exercise tests whether an artist understands the difference between editing a draft and changing both gallery views. The automated walkthrough checks that a private edit leaves the earlier version visible, then verifies the omitted story, edition and image disappear after replacement. Withdrawal keeps the draft. Reset clears the trial record and restores the sample.
 

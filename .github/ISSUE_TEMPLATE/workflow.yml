@@ -1,0 +1,29 @@
+name: Describe a shop problem
+description: Help shape a workflow without contributing code.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Use only invented examples. Leave out real orders, images, names, credentials and private files.
+        [Send security concerns privately](https://github.com/beriniwlew/pictureframe-studio-community/security/advisories/new).
+  - type: textarea
+    attributes:
+      label: What fictional job or decision should we try?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What should staff see and do next?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Which mistake should Studio prevent, and why?
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Privacy
+      options:
+        - label: I have kept real records and private information out of this report.
+          required: true
