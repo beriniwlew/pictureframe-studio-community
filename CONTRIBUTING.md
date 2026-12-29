@@ -6,6 +6,14 @@ screenshots, tests and reports. Keep customer information, real work orders,
 supplier files, local databases, credentials and private configuration out
 of submissions.
 
+## Your first contribution
+
+Start with a [fictional shop problem](SUPPORT.md), a wording correction or a reproducible bug. Check existing issues first. Discuss new workflows and dependencies before writing a large change.
+
+Fork this project, branch from current main and open a focused pull request. Explain the staff task, what changed, how you tested and what remains unverified. Include a fictional example of a mistake the software must prevent. Review any AI-generated changes yourself. Preserve LICENSE, NOTICE and third-party terms.
+
+Main requires pull requests and resolved review conversations. The sole maintainer can merge without a second reviewer. Wait for the desktop checks to pass. Treat others respectfully, criticize the workflow and keep personal details out of the discussion.
+
 ## Build and test from source
 
 Install the .NET 10 SDK and run these commands from the source root.
@@ -33,7 +41,7 @@ desktop issues. Distinguish manual desktop checks from headless results.
   in the decision log.
 - Contribute only material you have permission to share. Identify external
   code, fonts, artwork and dependencies and include their notices.
-- Use a private maintainer channel for suspected vulnerabilities. Keep
+- Use the [private security route](SECURITY.md) for suspected vulnerabilities. Keep
   private records and reproduction secrets out of public discussions.
 
 ## Optional tooling
