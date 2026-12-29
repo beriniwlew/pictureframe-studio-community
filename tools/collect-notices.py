@@ -1,4 +1,4 @@
-"""Collect notices from the packages actually selected by the Linux publish."""
+"""Collect notices from the packages actually selected by the desktop publish."""
 import json
 import os
 from pathlib import Path
@@ -10,11 +10,15 @@ import reportlab
 root = Path(sys.argv[1])
 cache = Path(os.environ.get("NUGET_PACKAGES") or Path.home() / ".nuget/packages")
 out = root / "licenses"
+rid = sys.argv[2]
+native = {"osx": "macos", "win": "win32", "linux": "linux"}[rid.split("-")[0]]
+runtime = json.loads((root / "app/PictureFrame.Studio.runtimeconfig.json").read_text())
+version = runtime["runtimeOptions"]["includedFrameworks"][0]["version"]
 required = {
     "harfbuzzsharp": ["LICENSE.txt"],
-    "harfbuzzsharp.nativeassets.linux": ["LICENSE.txt", "THIRD-PARTY-NOTICES.txt"],
+    "harfbuzzsharp.nativeassets." + native: ["LICENSE.txt", "THIRD-PARTY-NOTICES.txt"],
     "skiasharp": ["LICENSE.txt", "THIRD-PARTY-NOTICES.txt"],
-    "skiasharp.nativeassets.linux": ["LICENSE.txt", "THIRD-PARTY-NOTICES.txt"],
+    "skiasharp.nativeassets." + native: ["LICENSE.txt", "THIRD-PARTY-NOTICES.txt"],
     "sqlite": ["LICENSE.txt"],
     "microsoft.extensions.dependencyinjection.abstractions": ["THIRD-PARTY-NOTICES.TXT"],
     "microsoft.extensions.logging.abstractions": ["THIRD-PARTY-NOTICES.TXT"],
@@ -31,6 +35,11 @@ def copy(source, folder):
     folder.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, folder / source.name)
 
+
+for notice in ("LICENSE.TXT", "THIRD-PARTY-NOTICES.TXT"):
+    copy(cache / ("microsoft.netcore.app.runtime." + rid) / version / notice, out / "dotnet")
+if native == "win32":
+    required["avalonia.angle.windows.natives"] = ["LICENSE"]
 
 for name in ("LICENSE", "NOTICE", "licenses/desktop.md", "licenses/avalonia.txt",
              "licenses/inter.txt", "licenses/microcom.txt", "licenses/dbus.txt",
@@ -51,4 +60,4 @@ for manifest in ("app/PictureFrame.Studio.deps.json", "mcp/GuideMcp.deps.json"):
             copy(cache / package / version / name, out / "nuget" / package / version)
         found.add(package)
 if found != required.keys():
-    raise SystemExit(f"Review changed Linux dependencies: {sorted(required.keys() - found)}")
+    raise SystemExit(f"Review changed desktop dependencies: {sorted(required.keys() - found)}")

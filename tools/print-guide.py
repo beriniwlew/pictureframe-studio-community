@@ -24,7 +24,7 @@ def block(y,title,s):
   y-=21;text(42,y,ln)
  return y
 start(1,'A frame by voice','One design is enough for today. Allow about three minutes.')
-block(615,'1    Open the practice window','In the extracted folder, run Start Walkthrough.sh. Follow Start Here.txt. Wait for “Walnut sky” to confirm the assistant found the guide. Leave the checkbox off for now.')
+block(615,'1    Open the practice window','Open Studio and choose Guided walkthrough. Wait for “Walnut sky” to confirm the assistant found the guide. Leave the checkbox off for now.')
 block(498,'2    Describe a frame','Say “Ready” and describe a frame as you would to a colleague. Here is one example you can change.')
 c.setFillColor(HexColor('#E5F2EF'));c.roundRect(40,344,532,81,10,fill=1,stroke=0)
 text(58,393,'“Give me an 18 by 12 inch opening, walnut,',17,'B')

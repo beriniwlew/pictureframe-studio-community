@@ -1,6 +1,6 @@
-# Guided practice · Linux x64
+# Guided practice
 
-Extract the whole package in a new writable local folder. Run Start Walkthrough.sh.
+Extract the whole package in a new writable local folder. Open Studio and choose Guided walkthrough.
 For a supervised first trial, give the assistant Walkthrough.md and Feedback.md.
 Ask for the guide check phrase. If the assistant cannot read the guide, attach
 it in chat or use the printed instructions. Spoken guidance needs no connector.
@@ -14,7 +14,7 @@ Do not share this folder, the database or a used installation.
 ## Optional local MCP client
 
 For an already trusted client supporting stdio, use the absolute path to
-mcp/GuideMcp inside the extracted package as the executable, no arguments.
+mcp/GuideMcp (mcp/GuideMcp.exe on Windows) inside the extracted package as the executable, no arguments.
 The client starts the process. There is no listener, credential or tunnel.
 The three read-only tools are practice_guide, feedback_template and practice_step.
 They expose two embedded documents and a validated milestone only. This limits

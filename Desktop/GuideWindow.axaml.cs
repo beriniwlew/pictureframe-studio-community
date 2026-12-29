@@ -9,15 +9,25 @@ public partial class GuideWindow : Window
     private FileStream? lease;
 
     public GuideWindow() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "PictureFrameStudio", "GuidedPractice"), Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Guide"))) { }
+        "PictureFrameStudio", "GuidedPractice"), GuideDirectory(AppContext.BaseDirectory), false) { }
 
-    public GuideWindow(string records, string guide)
+    public static string GuideDirectory(string baseDirectory)
+    {
+        var executable = new DirectoryInfo(baseDirectory);
+        var parent = executable.Parent!;
+        if (executable.Name == "MacOS" && parent.Name == "Contents" &&
+            parent.Parent?.Extension == ".app")
+            parent = parent.Parent.Parent!;
+        return Path.Combine(parent.FullName, "Guide");
+    }
+
+    public GuideWindow(string records, string guide, bool createGuide = true)
     {
         InitializeComponent();
         checkpoint = Path.Combine(guide, "Current-step.txt");
         try
         {
-            Directory.CreateDirectory(guide);
+            if (createGuide) Directory.CreateDirectory(guide);
             lease = new FileStream(Path.Combine(guide, ".session"), FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

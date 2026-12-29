@@ -515,3 +515,11 @@ in distributions. This supersedes the proprietary default for this project.
 Other repositories, the proposed Artwork Hub catalog, third-party images
 and underlying business records remain outside this decision. Public
 distribution and repository visibility are separate release steps.
+
+## Desktop previews · Dec 29, 2026
+
+Build self-contained archives on Linux x64, Windows x64 and both Mac
+architectures. Keep one packaging script and preserve the Linux practice
+folder command. Keep the optional checkpoint beside the app so writing a
+milestone leaves the Mac bundle intact. Packaging and publication are
+separate. See the [device checks and release gates](releases.md).

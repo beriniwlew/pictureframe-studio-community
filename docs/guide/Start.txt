@@ -1,6 +1,6 @@
 PICTUREFRAME STUDIO 0.27  /  GUIDED PRACTICE
 
-Extract the folder on Linux x64 and run Start Walkthrough.sh.
+Follow Start Here.txt and choose Guided walkthrough in Studio.
 Use Walkthrough.pdf for a short exercise. If you want an assistant, give
 it just Guide/Walkthrough.md and Guide/Feedback.md with this message.
 

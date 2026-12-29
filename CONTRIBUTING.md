@@ -42,7 +42,7 @@ Desktop/Frames contains the rendered fictional profiles and corner samples.
 The optional render-samples.mjs and render-corners.mjs scripts require a
 separately supplied compatible renderer. Building and testing the desktop
 application uses the included samples. Regenerating those samples is a
-separate maintainer task. The optional Linux guide packaging script also
+separate maintainer task. The [desktop packager](docs/releases.md) also
 uses Python, ReportLab and its fonts.
 
 See the [desktop](docs/licenses/desktop.md), [storage](docs/licenses/job-storage.md) and

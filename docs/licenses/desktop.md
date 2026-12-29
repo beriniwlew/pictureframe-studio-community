@@ -10,8 +10,8 @@ Retain the following notices for the separately licensed components.
 | MicroCom.Runtime 0.11.0 | [MIT license](microcom.txt) from [MicroCom](https://github.com/kekekeks/MicroCom/blob/master/LICENSE). |
 | Tmds.DBus.Protocol 0.21.3 | [MIT license](dbus.txt) from the [package source revision](https://github.com/tmds/Tmds.DBus/blob/8cb04f66c330b64244e996ff68f685f27f7381a0/COPYING). |
 
-The Linux guide packager collects additional notices from the installed
-SkiaSharp, HarfBuzzSharp, SQLite and Microsoft packages and the ReportLab
+The desktop packager collects additional notices from the installed
+SkiaSharp, HarfBuzzSharp, SQLite, Windows ANGLE (on Windows) and Microsoft packages and the ReportLab
 Vera font directory. The resulting package also includes .NET runtime
 notices, [storage notices](job-storage.md) and [companion notices](guide.md).
 Recheck versions, dependencies, fonts and runtime-specific notices before
